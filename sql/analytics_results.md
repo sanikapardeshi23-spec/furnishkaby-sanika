@@ -45,7 +45,7 @@ Generated from `crm.duckdb` running `sql/analytics.sql`.
 | --- | --- | --- | --- |
 | Account Management | P3 | 16 | 41.52 |
 | Customer Success (Onboarding) | P2 | 15 | 54.83 |
-| Enterprise Sales | P1 | 37 | 75.86 |
+| Enterprise Sales | P1 | 37 | 75.88 |
 | Inside Sales | P2 | 43 | 56.45 |
 | Marketing Nurture | P4 | 70 | 22.19 |
 | Reactivation | P3 | 10 | 30.9 |

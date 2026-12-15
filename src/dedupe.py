@@ -47,6 +47,13 @@ CHILD_PK_COLS = {
     "tickets": "ticket_id",
 }
 
+CHILD_DATE_COLS = {
+    "activities": "activity_date",
+    "opportunities": "close_date",
+    "orders": "order_date",
+    "tickets": "opened_date",
+}
+
 
 def _is_missing(val: Any) -> bool:
     """Return True for None or pandas NaN/NaT values."""
@@ -290,9 +297,16 @@ def repoint_and_dedupe_child(
     df: pd.DataFrame,
     id_lookup: dict[str, str],
     as_of: date,
+    first_seen_lookup: dict[str, date] | None = None,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Deduplicate PKs/exact duplicates, re-point lead_id, and quarantine orphans."""
+    """Deduplicate PKs/exact duplicates, re-point lead_id, and quarantine orphans.
+
+    When first_seen_lookup is provided, re-evaluates EVENT_BEFORE_LEAD_CREATED
+    against the merged cluster's earliest first_seen_date rather than the
+    pre-merge raw lead's created_date.
+    """
     pk_col = CHILD_PK_COLS[table_name]
+    date_col = CHILD_DATE_COLS[table_name]
     orphan_code = ORPHAN_REASON_CODES[table_name]
     dup_code = "DUPLICATE_ACTIVITY" if table_name == "activities" else "DUPLICATE_PRIMARY_KEY"
 
@@ -338,7 +352,13 @@ def repoint_and_dedupe_child(
 
         out_rec = {k: v for k, v in rec.items() if k not in {"source_file", "source_row_id"}}
         out_rec["raw_lead_id"] = raw_lid
-        out_rec["lead_id"] = id_lookup[raw_lid]
+        survivor_id = id_lookup[raw_lid]
+        out_rec["lead_id"] = survivor_id
+        if first_seen_lookup is not None and survivor_id in first_seen_lookup:
+            flags = [f for f in json.loads(out_rec["dq_flags"]) if f != "EVENT_BEFORE_LEAD_CREATED"]
+            if out_rec[date_col] < first_seen_lookup[survivor_id]:
+                flags.append("EVENT_BEFORE_LEAD_CREATED")
+            out_rec["dq_flags"] = json.dumps(flags)
         clean_rows.append(out_rec)
 
     clean_df = pd.DataFrame(clean_rows, columns=out_cols)
@@ -370,12 +390,13 @@ def dedupe_and_repoint_all(
         )
 
     id_lookup = dict(zip(lead_id_map["raw_lead_id"], lead_id_map["survivor_lead_id"]))
+    first_seen_lookup = dict(zip(deduped_leads["lead_id"], deduped_leads["first_seen_date"]))
     final_frames: dict[str, pd.DataFrame] = {"leads": deduped_leads}
     child_rejects: list[pd.DataFrame] = []
 
     for child_name in ("activities", "opportunities", "orders", "tickets"):
         in_df = cleaned_frames[child_name]
-        c_df, r_df = repoint_and_dedupe_child(child_name, in_df, id_lookup, as_of)
+        c_df, r_df = repoint_and_dedupe_child(child_name, in_df, id_lookup, as_of, first_seen_lookup)
         final_frames[child_name] = c_df
         if not r_df.empty:
             child_rejects.append(r_df)

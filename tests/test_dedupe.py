@@ -98,3 +98,32 @@ def test_dedupe_and_repoint_real_data():
         "ORPHAN_ORDER": 2,
         "ORPHAN_TICKET": 1,
     }
+
+
+def test_event_before_lead_created_uses_cluster_first_seen_date():
+    # L2 is newer (2026-11-15) and wins survivor on completeness (has phone),
+    # while L1 has earliest cluster created_date (2026-01-10 -> first_seen_date).
+    leads_df = pd.DataFrame([
+        _lead_row("L1", "dup@x.com", phone=None, created_date=date(2026, 1, 10)),
+        _lead_row("L2", "dup@x.com", phone="+919876543210", created_date=date(2026, 11, 15)),
+    ])
+    acts_df = pd.DataFrame([
+        # Pre-cleaned against L2 (2026-11-15), so raw clean flagged it; should clear against first_seen 2026-01-10
+        {"activity_id": "A1", "lead_id": "L2", "activity_type": "call", "activity_date": date(2026, 8, 1), "dq_flags": '["EVENT_BEFORE_LEAD_CREATED"]', "source_file": "activities.csv", "source_row_id": "2"},
+        # Earlier than cluster first_seen_date 2026-01-10 -> must stay flagged
+        {"activity_id": "A2", "lead_id": "L2", "activity_type": "call", "activity_date": date(2025, 12, 20), "dq_flags": '["EVENT_BEFORE_LEAD_CREATED"]', "source_file": "activities.csv", "source_row_id": "3"},
+    ])
+    empty_child = lambda cols: pd.DataFrame(columns=cols)
+    cleaned = {
+        "leads": leads_df,
+        "activities": acts_df,
+        "opportunities": empty_child(["opp_id", "lead_id", "stage", "amount_usd", "close_date", "dq_flags", "source_file", "source_row_id"]),
+        "orders": empty_child(["order_id", "lead_id", "order_date", "amount_usd", "contract_end_date", "dq_flags", "source_file", "source_row_id"]),
+        "tickets": empty_child(["ticket_id", "lead_id", "opened_date", "status", "severity", "dq_flags", "source_file", "source_row_id"]),
+    }
+    final, _, _ = dedupe_and_repoint_all(cleaned, AS_OF)
+    assert final["leads"].loc[0, "first_seen_date"] == date(2026, 1, 10)
+    a1_flags = json.loads(final["activities"].loc[final["activities"]["activity_id"] == "A1", "dq_flags"].iloc[0])
+    a2_flags = json.loads(final["activities"].loc[final["activities"]["activity_id"] == "A2", "dq_flags"].iloc[0])
+    assert "EVENT_BEFORE_LEAD_CREATED" not in a1_flags
+    assert "EVENT_BEFORE_LEAD_CREATED" in a2_flags

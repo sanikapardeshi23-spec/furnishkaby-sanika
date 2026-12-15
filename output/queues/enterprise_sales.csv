@@ -27,7 +27,7 @@ queue_rank,lead_id,name,company,email,phone,stage,priority,priority_score,score,
 26,L0048,Zara Garcia,Summit Labs 31,zara.garcia@summit-labs-31.example.com,,SQL,P1,71.0,85,75,SQL via score 85 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
 27,L0131,Emma Khan,Zen Health 23,emma.khan@zen-health-23.example.com,+919892510102,SQL,P1,69.0,70,85,SQL via score 70 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
 28,L0053,Arjun Silva,Orbit Mobility 39,arjun.silva@orbit-mobility-39.example.com,+919812232974,SQL,P1,68.9,62,100,SQL via score 62 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-29,L0150,Sofia Patel,Zen Foods 85,sofia.patel@zen-foods-85.example.com,+919880574548,SQL,P1,67.7,71,70,SQL via score 71 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+29,L0150,Sofia Patel,Zen Foods 85,sofia.patel@zen-foods-85.example.com,+919880574548,SQL,P1,68.7,71,80,SQL via score 71 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
 30,L9008,Ethan Müller,Zen Labs 41,ethan.muller@zen-labs-41.example.com,,SQL,P1,67.6,83,85,SQL via score 83 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
 31,L0035,Liam Müller,Zen Foods 74,liam.muller@zen-foods-74.example.com,+919895918360,SQL,P1,67.5,70,95,SQL via score 70 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
 32,L0096,Rohan Roy,North Finance 39,rohan.roy@north-finance-39.example.com,,SQL,P1,66.1,73,90,SQL via score 73 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
