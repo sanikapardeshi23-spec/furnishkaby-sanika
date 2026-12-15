@@ -15,6 +15,9 @@ from pathlib import Path
 from typing import Any
 
 import duckdb
+import pandas as pd
+
+from src.sensitivity import compute_fragility_summary
 
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -293,6 +296,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
+      <section class="card" aria-label="Threshold sensitivity sweep">
+        <h2>Threshold Sensitivity Sweep</h2>
+        <p class="muted" id="sensitivity-summary"></p>
+        <div class="table-wrap">
+          <table id="sensitivity-table">
+            <thead>
+              <tr><th>Parameter</th><th class="num">Threshold</th><th class="num">SQL</th><th class="num">MQL</th><th class="num">Subscriber</th><th class="num">Dormant</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="card" aria-label="Team work queues and decision trace">
         <h2>Team Work Queues (Top 20) &amp; Lead Decision Trace</h2>
         <div class="controls">
@@ -466,6 +482,32 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       }
 
+      // Sensitivity sweep
+      const sensSummary = document.getElementById("sensitivity-summary");
+      const sensBody = document.querySelector("#sensitivity-table tbody");
+      const sensRows = data.sensitivity || [];
+      const fragRows = data.sensitivity_fragility || [];
+      if (sensRows.length === 0) {
+        sensSummary.textContent = "Run `python -m src.sensitivity` to populate threshold sweep rows.";
+      } else {
+        if (fragRows.length > 0) {
+          const top = fragRows[0];
+          sensSummary.textContent =
+            "Most fragile interval: " + top.parameter + " " + top.from_value + " -> " + top.to_value +
+            " (" + top.leads_moved + " leads moved, " + top.leads_per_unit + " leads/unit).";
+        }
+        sensRows.forEach((r) => {
+          const tr = el("tr");
+          tr.appendChild(el("td", r.parameter));
+          tr.appendChild(el("td", r.value, "num"));
+          tr.appendChild(el("td", r.SQL || 0, "num"));
+          tr.appendChild(el("td", r.MQL || 0, "num"));
+          tr.appendChild(el("td", r.Subscriber || 0, "num"));
+          tr.appendChild(el("td", r.Dormant || 0, "num"));
+          sensBody.appendChild(tr);
+        });
+      }
+
       // Team queue & trace inspector
       const teamSelect = document.getElementById("team-select");
       const searchInput = document.getElementById("lead-search");
@@ -566,6 +608,7 @@ def build_control_room_payload(
     con: duckdb.DuckDBPyConnection,
     as_of: date,
     rules_version: str,
+    sensitivity_csv: Path | None = None,
 ) -> dict[str, Any]:
     """Read warehouse tables for as_of_date + rules_version into a JSON-safe payload."""
     run_rows = con.execute(
@@ -735,6 +778,25 @@ def build_control_room_payload(
             {"rule_order": int(ro), "rule_id": rid, "matched": bool(m), "facts_json": fj}
         )
 
+    sensitivity_rows: list[dict[str, Any]] = []
+    fragility_rows: list[dict[str, Any]] = []
+    if sensitivity_csv is not None and sensitivity_csv.exists():
+        s_df = pd.read_csv(sensitivity_csv)
+        if not s_df.empty:
+            fragility_rows = compute_fragility_summary(s_df)
+            piv = s_df.pivot_table(index=["parameter", "value"], columns="stage", values="lead_count", fill_value=0).reset_index()
+            for _, r in piv.sort_values(["parameter", "value"]).iterrows():
+                sensitivity_rows.append(
+                    {
+                        "parameter": str(r["parameter"]),
+                        "value": int(r["value"]),
+                        "SQL": int(r.get("SQL", 0)),
+                        "MQL": int(r.get("MQL", 0)),
+                        "Subscriber": int(r.get("Subscriber", 0)),
+                        "Dormant": int(r.get("Dormant", 0)),
+                    }
+                )
+
     return {
         "meta": {
             "as_of_date": as_of.isoformat(),
@@ -752,6 +814,8 @@ def build_control_room_payload(
         "rejects_summary": rejects_summary,
         "run_health": run_health,
         "rule_impact": rule_impact,
+        "sensitivity": sensitivity_rows,
+        "sensitivity_fragility": fragility_rows,
         "teams": teams,
         "leads": leads,
         "traces": traces,
@@ -775,9 +839,10 @@ def generate_control_room(
     """Read DuckDB warehouse and write output/control_room.html."""
     if not db_path.exists():
         raise FileNotFoundError(f"DuckDB warehouse not found: {db_path}")
+    sens_csv = out_path.parent / "sensitivity.csv"
     con = duckdb.connect(str(db_path), read_only=True)
     try:
-        payload = build_control_room_payload(con, as_of, rules_version)
+        payload = build_control_room_payload(con, as_of, rules_version, sensitivity_csv=sens_csv)
     finally:
         con.close()
 
