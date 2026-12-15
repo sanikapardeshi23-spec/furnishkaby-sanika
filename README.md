@@ -40,6 +40,16 @@ python -m src.control_room --as-of 2026-11-16
 | `sql/analytics_results.md` | Executed results for all 5 Part C analytics questions |
 | `output/rule_change_impact.csv` | Leads that move stage/team when `sql_threshold` shifts `60 -> 70` (`v1.0 -> v1.1`) |
 | `output/control_room.html` | Single self-contained offline dashboard (inline CSS/JS, light/dark themes, zero external calls) |
+| `output/demo/run_health_demo.csv` | Isolated `--as-of 2026-11-17` run-health drift demo vs `2026-11-16` (generated from `output/demo/demo.duckdb`, leaving `output/crm.duckdb` untouched) |
+| `output/demo/stage_transitions_demo.csv` | Isolated `2026-11-16 -> 2026-11-17` stage-movement transition counts from `stage_transitions` view |
+
+### Isolated Run-Health & Stage-Movement Demo (`2026-11-17`)
+To preview run-health drift and daily stage transitions without touching the official `2026-11-16` warehouse or queues, run `src.pipeline` with `--as-of 2026-11-17` against a separate DuckDB copy (`output/demo/demo.duckdb`, gitignored):
+```bash
+cp output/crm.duckdb output/demo/demo.duckdb
+python -m src.pipeline --as-of 2026-11-17 --db output/demo/demo.duckdb --out output/demo/tmp_out
+```
+The exported demo results live in [output/demo/run_health_demo.csv](output/demo/run_health_demo.csv) and [output/demo/stage_transitions_demo.csv](output/demo/stage_transitions_demo.csv).
 
 ## Key Documentation
 - [docs/lifecycle_design.md](docs/lifecycle_design.md) — Part A lifecycle stages, entry conditions, team ownership, precedence, and business assumptions

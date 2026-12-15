@@ -1,0 +1,12 @@
+from_date,to_date,rules_version,from_stage,to_stage,lead_count
+2026-11-16,2026-11-17,v1.0,Subscriber,Subscriber,70
+2026-11-16,2026-11-17,v1.0,SQL,SQL,54
+2026-11-16,2026-11-17,v1.0,Opportunity,Opportunity,23
+2026-11-16,2026-11-17,v1.0,Lost,Lost,18
+2026-11-16,2026-11-17,v1.0,Customer_Active,Customer_Active,16
+2026-11-16,2026-11-17,v1.0,Customer_Lapsed,Customer_Lapsed,15
+2026-11-16,2026-11-17,v1.0,Customer_Onboarding,Customer_Onboarding,15
+2026-11-16,2026-11-17,v1.0,Dormant,Dormant,10
+2026-11-16,2026-11-17,v1.0,Customer_Renewal_Window,Customer_Renewal_Window,9
+2026-11-16,2026-11-17,v1.0,Customer_Service_Risk,Customer_Service_Risk,7
+2026-11-16,2026-11-17,v1.0,MQL,MQL,3
