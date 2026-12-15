@@ -1,2 +1,241 @@
-# Lifecycle thresholds, lead-scoring weights, and date windows will live here.
+# CRM Lifecycle ETL Configuration Rules
+# All thresholds, scoring weights, precedence rules, canonical maps, trust penalties,
+# queue priority weights, and health drift thresholds live here.
+# Every threshold and identifier matches docs/lifecycle_design.md,
+# docs/data_quality_rules.md, sql/schema.sql, and docs/differentiators.md.
 
+rules_version: "v1.0"
+
+# --- Lifecycle Timing Windows (days relative to --as-of date) ---
+renewal_window_days: 90          # Customer contracts ending in 0..90 days enter Renewals
+renewal_urgent_days: 30          # Contracts ending in 0..30 days elevate priority to P1
+onboarding_days: 30              # Newly converted customers within 30 days of latest order_date
+dormant_after_days: 90           # Non-customers with >90 days since last valid activity
+
+# --- Lead Qualification & Segmentation Thresholds ---
+mql_threshold: 20                # Score >= 20 qualifies as MQL (e.g., 1 call or form_submit + web_visit)
+sql_threshold: 60                # Score >= 60 qualifies as SQL (e.g., demo_request + follow-up)
+enterprise_cutoff: 250           # company_size >= 250 employees routes to Enterprise Sales
+enterprise_deal_cutoff: 50000    # Fallback if company_size is missing: opp/order amount >= $50,000
+
+# --- Ticket & Opportunity Status Definitions ---
+open_status_values:              # Ticket statuses considered unresolved ("open")
+  - Open
+  - Pending
+  - Escalated
+high_severity_values:            # Ticket severities that block sales/renewal outreach
+  - High
+open_opp_stages:                 # Opportunity stages representing active pipeline
+  - Qualification
+  - Proposal
+  - Negotiation
+closed_won_stage: "Closed Won"
+closed_lost_stage: "Closed Lost"
+
+# --- Lead Scoring Model (from activities.csv) ---
+# Justification grounded in profiling/data_profile.md (963 raw activities):
+#   - demo_request (55, 5.71%): rarest, highest buying intent -> 35 pts
+#   - meeting (97, 10.07%): direct sales engagement -> 30 pts
+#   - call (114, 11.84%): two-way discovery -> 20 pts
+#   - form_submit (132, 13.71%): explicit inbound conversion -> 15 pts
+#   - email_open (201, 20.87%): passive engagement -> 8 pts
+#   - web_visit (364, 37.80%): high-volume browsing -> 5 pts
+activity_weights:
+  demo_request: 35
+  meeting: 30
+  call: 20
+  form_submit: 15
+  email_open: 8
+  web_visit: 5
+
+# Per-activity-type point caps prevent high-volume passive actions (e.g., 20 web_visits)
+# from inflating a lead to SQL without higher-intent engagement.
+activity_type_caps:
+  demo_request: 70
+  meeting: 60
+  call: 40
+  form_submit: 45
+  email_open: 24
+  web_visit: 25
+
+max_lead_score: 100              # Total lead score capped at 100
+
+# Recency decay multipliers applied based on (as_of_date - activity_date) in days.
+# Grounded in data: 50% of activities are <= 31 days old; 90% are <= 89 days old.
+recency_decay:
+  - max_days: 30
+    multiplier: 1.00             # Full weight for last 30 days
+  - max_days: 60
+    multiplier: 0.75             # 25% decay for 31-60 days
+  - max_days: 90
+    multiplier: 0.50             # 50% decay for 61-90 days
+  - max_days: 99999
+    multiplier: 0.25             # 75% decay beyond 90 days
+
+# --- Ordered Lifecycle Precedence Rules (First Match Wins) ---
+precedence_rules:
+  - rule_id: RULE_01_SERVICE_ESCALATION
+    stage: Customer_Service_Risk
+    team: Service
+    default_priority: P1
+    sla: "4h"
+    description: "Customer with >=1 open/pending/escalated High-severity ticket."
+  - rule_id: RULE_02_RENEWAL_WINDOW
+    stage: Customer_Renewal_Window
+    team: Renewals
+    default_priority: P2
+    sla: "24h"
+    description: "Customer with no open High ticket whose latest contract ends in 0..90 days."
+  - rule_id: RULE_03_ONBOARDING
+    stage: Customer_Onboarding
+    team: "Customer Success (Onboarding)"
+    default_priority: P2
+    sla: "24h"
+    description: "Active customer (>90d left) whose latest order_date is within 30 days."
+  - rule_id: RULE_04_ACTIVE_CUSTOMER
+    stage: Customer_Active
+    team: "Account Management"
+    default_priority: P3
+    sla: "72h"
+    description: "Healthy active customer past onboarding window (>30d since order, >90d to renewal)."
+  - rule_id: RULE_05_CHURNED_WINBACK
+    stage: Customer_Lapsed
+    team: Win-back
+    default_priority: P2
+    sla: "48h"
+    description: "Customer with no open High ticket whose latest contract_end_date < as_of_date."
+  - rule_id: RULE_06_OPPORTUNITY_ENTERPRISE
+    stage: Opportunity
+    team: "Enterprise Sales"
+    default_priority: P1
+    sla: "4h"
+    description: "Non-customer with open opportunity and company_size >= 250 (or opp amount >= $50,000)."
+  - rule_id: RULE_07_OPPORTUNITY_INSIDE
+    stage: Opportunity
+    team: "Inside Sales"
+    default_priority: P2
+    sla: "24h"
+    description: "Non-customer with open opportunity below Enterprise threshold."
+  - rule_id: RULE_08_LOST_OR_DISQUALIFIED
+    stage: Lost
+    team: "Suppression / Archive"
+    default_priority: P4
+    sla: "None"
+    description: "Non-customer with no open opportunity and Lost/Disqualified status or Closed Lost opp."
+  - rule_id: RULE_09_SQL_ENTERPRISE
+    stage: SQL
+    team: "Enterprise Sales"
+    default_priority: P1
+    sla: "4h"
+    description: "Non-customer with score >= 60 or Qualified status, and company_size >= 250."
+  - rule_id: RULE_10_SQL_INSIDE
+    stage: SQL
+    team: "Inside Sales"
+    default_priority: P2
+    sla: "24h"
+    description: "Non-customer with score >= 60 or Qualified status, below Enterprise threshold."
+  - rule_id: RULE_11_DORMANT
+    stage: Dormant
+    team: Reactivation
+    default_priority: P3
+    sla: "72h"
+    description: "Non-customer below SQL with prior activity older than 90 days."
+  - rule_id: RULE_12_MQL
+    stage: MQL
+    team: "Inside Sales"
+    default_priority: P2
+    sla: "24h"
+    description: "Non-customer with recent activity and score between 20 and 59."
+  - rule_id: RULE_13_SUBSCRIBER
+    stage: Subscriber
+    team: "Marketing Nurture"
+    default_priority: P4
+    sla: "7d"
+    description: "Non-customer with score < 20 and New/Working status (or zero activities)."
+  - rule_id: RULE_14_NEEDS_REVIEW
+    stage: Needs_Review
+    team: "RevOps / Manual Review"
+    default_priority: P3
+    sla: "48h"
+    description: "Fallback catch-all for any clean lead not matched by rules 01-13."
+
+# --- Canonical Value Maps (Built from profiling/data_profile.md Variants) ---
+canonical_maps:
+  country:
+    in: India
+    india: India
+    us: USA
+    usa: USA
+    "united states": USA
+    uk: UK
+    "united kingdom": UK
+    germany: Germany
+    uae: UAE
+  lead_status:
+    new: New
+    working: Working
+    qualified: Qualified
+    converted: Converted
+    lost: Lost
+    disqualified: Disqualified
+  activity_type:
+    web_visit: web_visit
+    email_open: email_open
+    form_submit: form_submit
+    call: call
+    meeting: meeting
+    demo_request: demo_request
+  opp_stage:
+    qualification: Qualification
+    proposal: Proposal
+    negotiation: Negotiation
+    "closed won": "Closed Won"
+    "closed lost": "Closed Lost"
+  ticket_status:
+    open: Open
+    pending: Pending
+    escalated: Escalated
+    closed: Closed
+  ticket_severity:
+    low: Low
+    medium: Medium
+    high: High
+
+# --- Data Trust Score (0-100) Penalties ---
+# Starts at 100 per deduplicated lead; subtracts points per quality issue, floored at 0.
+trust_score:
+  base_score: 100
+  min_score: 0
+  penalties:
+    missing_phone: 10                 # Phone missing or replaced from placeholder (12345)
+    missing_company_size: 10          # Company size blank
+    missing_owner: 5                  # Owner blank
+    missing_country_or_industry: 5    # Country or industry blank
+    unnormalised_email_or_case: 5     # Email required trimming/lowercasing or status/country normalised
+    ambiguous_slash_date: 10          # Any linked date was ambiguous DD/MM vs MM/DD
+    duplicate_merged_conflict: 15     # Duplicate merge had conflicting status/owner/phone
+    event_before_lead_created: 10     # Linked order/opp/activity/ticket predates leads.created_date
+    excluded_future_activity: 5       # Lead had an activity_date > as_of_date excluded
+
+# --- Queue Priority Score Weights (Within Each Team) ---
+# priority_score = w_urgency * urgency_norm + w_value * value_norm
+#                  + w_lead_score * score_norm + w_trust * trust_norm  (0..100 scale)
+queue_priority:
+  weights:
+    urgency: 0.40                     # Base urgency from priority tier + renewal/ticket immediacy
+    value: 0.30                       # Normalized CLV / open opp amount / company_size proxy
+    lead_score: 0.20                  # Activity-based engagement score (0..100)
+    trust: 0.10                       # Data trust score (0..100)
+  priority_tier_urgency:
+    P1: 100
+    P2: 70
+    P3: 40
+    P4: 15
+  value_cap_usd: 120000               # Max order/opp amount observed in profiling for 0..100 scaling
+
+# --- Run Health Drift Thresholds ---
+run_health:
+  max_reject_rate_pct: 10.0           # Flag if overall reject rate exceeds 10%
+  max_stage_mix_drift_pct: 15.0       # Flag if any stage share drifts >15 percentage points vs prior run
+  max_row_count_drift_pct: 25.0       # Flag if total clean leads or table count shifts >25% vs prior run
+  min_source_volume_for_analytics: 10 # Minimum leads per source for Q4 "best share" caveat
