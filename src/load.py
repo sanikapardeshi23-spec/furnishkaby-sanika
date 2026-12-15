@@ -101,11 +101,13 @@ def load_warehouse(
         _insert_df(con, "lead_id_map", lead_id_map)
 
         # 3. Versioned scoring, lifecycle & decision trace
-        for tbl in ("lead_score", "lead_lifecycle", "lead_decision_trace"):
+        for tbl in ("lead_score", "lead_lifecycle", "lead_decision_trace", "lead_lifecycle_snapshot"):
             con.execute(f"DELETE FROM {tbl} WHERE as_of_date = ? AND rules_version = ?", [as_of, rules_version])
         _insert_df(con, "lead_score", scores_df)
         _insert_df(con, "lead_lifecycle", lifecycle_df)
         _insert_df(con, "lead_decision_trace", trace_df)
+        snap_df = lifecycle_df[["as_of_date", "lead_id", "stage", "team", "rules_version"]].copy()
+        _insert_df(con, "lead_lifecycle_snapshot", snap_df)
 
         # 4. Rejects
         con.execute("DELETE FROM rejects WHERE as_of_date = ?", [as_of])

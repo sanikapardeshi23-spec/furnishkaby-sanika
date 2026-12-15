@@ -15,6 +15,7 @@ from src.config import load_rules
 from src.db import get_connection, init_schema
 from src.dedupe import dedupe_and_repoint_all
 from src.extract import extract_all, load_staging
+from src.health import record_run_health
 from src.load import load_warehouse, write_queues_and_rejects
 from src.logging_utils import RunTracker, get_logger
 from src.ranking import rank_queues
@@ -96,6 +97,15 @@ def run_pipeline(
             tracker=tracker,
             as_of=as_of,
             rules_version=rules_version,
+        )
+        health_df = record_run_health(
+            con,
+            as_of=as_of,
+            raw_frames=raw_frames,
+            lead_id_map=lead_id_map,
+            lifecycle_df=lifecycle_df,
+            rejects_df=rejects_df,
+            rules=rules,
         )
     finally:
         con.close()

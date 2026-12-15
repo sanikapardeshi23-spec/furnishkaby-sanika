@@ -251,3 +251,26 @@ CREATE TABLE IF NOT EXISTS run_health (
     flag            VARCHAR NOT NULL, -- 'OK', 'BASELINE', or 'WARN'
     PRIMARY KEY (as_of_date, metric)
 );
+
+CREATE OR REPLACE VIEW stage_transitions AS
+WITH ordered AS (
+    SELECT
+        lead_id,
+        as_of_date,
+        rules_version,
+        stage,
+        LAG(stage) OVER (PARTITION BY lead_id, rules_version ORDER BY as_of_date) AS from_stage,
+        LAG(as_of_date) OVER (PARTITION BY lead_id, rules_version ORDER BY as_of_date) AS from_date
+    FROM lead_lifecycle_snapshot
+)
+SELECT
+    from_date,
+    as_of_date AS to_date,
+    rules_version,
+    from_stage,
+    stage AS to_stage,
+    COUNT(*) AS lead_count
+FROM ordered
+WHERE from_stage IS NOT NULL
+GROUP BY from_date, as_of_date, rules_version, from_stage, stage
+ORDER BY from_date, to_date, lead_count DESC, from_stage, to_stage;
