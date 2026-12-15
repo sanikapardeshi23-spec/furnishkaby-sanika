@@ -89,7 +89,8 @@ def run_analytics(db_path: Path, sql_path: Path, out_path: Path) -> list[dict[st
     finally:
         con.close()
 
-    out_path.write_text("\n".join(md_lines), encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(md_lines))
     return results
 
 

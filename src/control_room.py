@@ -783,7 +783,8 @@ def generate_control_room(
 
     html_str = render_control_room_html(payload)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(html_str, encoding="utf-8")
+    with out_path.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(html_str)
     return out_path
 
 

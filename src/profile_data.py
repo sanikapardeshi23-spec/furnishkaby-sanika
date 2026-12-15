@@ -1267,8 +1267,10 @@ def run_profiling(raw_dir: Path, out_dir: Path, as_of: date) -> dict[str, Any]:
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "data_profile.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    (out_dir / "data_profile.md").write_text(format_markdown(report), encoding="utf-8")
+    with (out_dir / "data_profile.json").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(report, indent=2))
+    with (out_dir / "data_profile.md").open("w", encoding="utf-8", newline="\n") as f:
+        f.write(format_markdown(report))
     return report
 
 
