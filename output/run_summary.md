@@ -85,8 +85,9 @@
 
 ## 6. Sample Decision Traces (5 Seeded Random Leads, `seed=42`)
 
-### `L0168` -> `Customer_Active` (`Account Management`, `P3`, score=13, winner=`RULE_04_ACTIVE_CUSTOMER`)
+### `L0168` -> `Customer_Active` (`Account Management`, `P3`, score=13, trust=90, priority_score=57.6, winner=`RULE_04_ACTIVE_CUSTOMER`)
 - **Reason:** Active contract O00051 ends 2027-02-18 (94 days left); CLV $120,000.
+- **Why Not:** Not Service: 0 open High tickets; Not Renewal_Window: 94d left vs 90d window.
 
 | Order | Rule ID | Matched | Facts |
 |---:|---|---|---|
@@ -105,8 +106,9 @@
 | 13 | `RULE_13_SUBSCRIBER` | False | `{"activity_count": 3, "days_since_last_activity": 64, "lead_status": "Converted", "mql_threshold": 20, "score": 13}` |
 | 14 | `RULE_14_NEEDS_REVIEW` | True | `{"lead_status": "Converted", "open_opp_count": 0, "order_count": 1, "score": 13}` |
 
-### `L0029` -> `Customer_Lapsed` (`Win-back`, `P2`, score=20, winner=`RULE_05_CHURNED_WINBACK`)
+### `L0029` -> `Customer_Lapsed` (`Win-back`, `P2`, score=20, trust=85, priority_score=70.5, winner=`RULE_05_CHURNED_WINBACK`)
 - **Reason:** Contract O00008 expired on 2026-04-06 (224 days ago); prior CLV $120,000.
+- **Why Not:** Not Service: 0 open High-severity tickets.
 
 | Order | Rule ID | Matched | Facts |
 |---:|---|---|---|
@@ -125,8 +127,9 @@
 | 13 | `RULE_13_SUBSCRIBER` | False | `{"activity_count": 4, "days_since_last_activity": 57, "lead_status": "Converted", "mql_threshold": 20, "score": 20}` |
 | 14 | `RULE_14_NEEDS_REVIEW` | True | `{"lead_status": "Converted", "open_opp_count": 0, "order_count": 1, "score": 20}` |
 
-### `L0007` -> `Dormant` (`Reactivation`, `P3`, score=3, winner=`RULE_11_DORMANT`)
+### `L0007` -> `Dormant` (`Reactivation`, `P3`, score=3, trust=85, priority_score=55.1, winner=`RULE_11_DORMANT`)
 - **Reason:** Dormant: last activity 257d ago (> 90d), score 3/100.
+- **Why Not:** Not SQL (score 3 vs 60); inactive 257d (> 90d dormant limit).
 
 | Order | Rule ID | Matched | Facts |
 |---:|---|---|---|
@@ -145,8 +148,9 @@
 | 13 | `RULE_13_SUBSCRIBER` | False | `{"activity_count": 2, "days_since_last_activity": 257, "lead_status": "New", "mql_threshold": 20, "score": 3}` |
 | 14 | `RULE_14_NEEDS_REVIEW` | True | `{"lead_status": "New", "open_opp_count": 0, "order_count": 0, "score": 3}` |
 
-### `L0194` -> `Dormant` (`Reactivation`, `P3`, score=2, winner=`RULE_11_DORMANT`)
+### `L0194` -> `Dormant` (`Reactivation`, `P3`, score=2, trust=95, priority_score=29.9, winner=`RULE_11_DORMANT`)
 - **Reason:** Dormant: last activity 136d ago (> 90d), score 2/100.
+- **Why Not:** Not SQL (score 2 vs 60); inactive 136d (> 90d dormant limit).
 
 | Order | Rule ID | Matched | Facts |
 |---:|---|---|---|
@@ -165,8 +169,9 @@
 | 13 | `RULE_13_SUBSCRIBER` | False | `{"activity_count": 2, "days_since_last_activity": 136, "lead_status": "New", "mql_threshold": 20, "score": 2}` |
 | 14 | `RULE_14_NEEDS_REVIEW` | True | `{"lead_status": "New", "open_opp_count": 0, "order_count": 0, "score": 2}` |
 
-### `L0072` -> `Lost` (`Suppression / Archive`, `P4`, score=6, winner=`RULE_08_LOST_OR_DISQUALIFIED`)
+### `L0072` -> `Lost` (`Suppression / Archive`, `P4`, score=6, trust=80, priority_score=15.6, winner=`RULE_08_LOST_OR_DISQUALIFIED`)
 - **Reason:** Lost: lead_status=Lost, closed_lost_opp=False, score=6/100.
+- **Why Not:** Not Opportunity: 0 open opportunities; suppressed by Lost/Disqualified status.
 
 | Order | Rule ID | Matched | Facts |
 |---:|---|---|---|
@@ -198,11 +203,11 @@
 | `lead_decision_trace` | 3360 |
 | `lead_id_map` | 250 |
 | `lead_lifecycle` | 240 |
-| `lead_lifecycle_snapshot` | 0 |
+| `lead_lifecycle_snapshot` | 240 |
 | `lead_score` | 240 |
 | `rejects` | 33 |
-| `rule_change_impact` | 0 |
-| `run_health` | 0 |
+| `rule_change_impact` | 9 |
+| `run_health` | 25 |
 | `run_log` | 18 |
 | `stg_activities` | 963 |
 | `stg_leads` | 259 |
@@ -213,15 +218,16 @@
 ### Output CSV SHA-256 Checksums (Identical Across Run 1 and Run 2)
 | File | SHA-256 |
 |---|---|
-| `queues/account_management.csv` | `1dd5a7f951188f2862b16ad0c8150005d28a7507409161022d99aaa740a2e5cb` |
-| `queues/customer_success_onboarding.csv` | `3d1a28daf10c2a1f14ab51f7fd04c971249c11a0960c25f1461f383087ebdd45` |
-| `queues/enterprise_sales.csv` | `d8f20556a6c972f079bb866d46de66604c2a2334cc73a47142ecbcb9438db82b` |
-| `queues/inside_sales.csv` | `9139ca51edbe8b0df82cefe943ad4838d5d2c3a7b6f6c020044e8e8b06e41c20` |
-| `queues/marketing_nurture.csv` | `87c8859ada2fd38aa196bbfe1f9913541e32b574c2627f6989034933b18a2ab0` |
-| `queues/reactivation.csv` | `4c9d3d648eb6c9f9b3fdee20c732fe527bb1b56a7ec6da30c04cef50223f22ad` |
-| `queues/renewals.csv` | `3ff9d52b60c70eacadba98657f25957f1907e1a0b1d9392f67915e97bb214911` |
-| `queues/revops_manual_review.csv` | `55bafc7656ec37dbd7d77f1d4aa974843bc787d79eb32689c863da21d3936691` |
-| `queues/service.csv` | `09a89018a5450728f828e023a0a7d807e39e34b7f9673625b3e68ac28bc1513c` |
-| `queues/suppression_archive.csv` | `85b9ad80bfc92a34564dc0d542a6e908f8deccebbeed4a61ad59c066add17f1a` |
-| `queues/win_back.csv` | `3b320009857917960496a75aff6b20dfe8e69543d0b32344c638e632581e19eb` |
+| `queues/account_management.csv` | `9823951f4ceadb8d335417959adc37961c82a24c6e1cd8154d1f2103cb5181cf` |
+| `queues/customer_success_onboarding.csv` | `ac860389b344496f86d28a0ae28c6ec3ce938db8a121113edea1ac396ba8bfa5` |
+| `queues/enterprise_sales.csv` | `ca5718b3bf81e0ca6aebae3c8c7d4ce2658a32d6daba53de4d5c04821b4eee5d` |
+| `queues/inside_sales.csv` | `246dfca8b5307d07dc9864360ba740b8085d750c082340154c2914cebe97f820` |
+| `queues/marketing_nurture.csv` | `9b0c527dc017c29e57b056d67a8cd7f67f7454f7d5974a6e9988a04943b23988` |
+| `queues/reactivation.csv` | `d1e7bd2fc05a55ae3dfc649dbc2196d3c3a4081f112f57de46cf3f68ef2a4b52` |
+| `queues/renewals.csv` | `3d7114a30d15f9af7c0ef3d31ec46665a4f3633dd691848ed314f2da8509b1cd` |
+| `queues/revops_manual_review.csv` | `db9b9f808ae99663a3784b84aa9e7d86efe67f4e8fff12739925efd84fc2a2df` |
+| `queues/service.csv` | `2c53b38bcf57447df4489b81137225a9a49f4ec26be18d60c49f0ac9d5661028` |
+| `queues/suppression_archive.csv` | `530a2dd107cdd43643cf8575b12262b65fea3c39d1b278923bf7a237249c5b2e` |
+| `queues/win_back.csv` | `8a7bd2d80ee8c6732979059c74df13128002112bf7bba4d30a79951447c02324` |
 | `rejects.csv` | `40571de68a0d28dd5259a78f7edd7eb5735ce7accfade1c8eeed22dd9da72929` |
+| `rule_change_impact.csv` | `15c92619aeeb6b3322b9756804ff956a0bbe4337e1b25945b39ff37feb25689d` |
