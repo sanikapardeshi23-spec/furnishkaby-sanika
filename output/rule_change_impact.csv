@@ -1,0 +1,10 @@
+as_of_date,from_version,to_version,lead_id,old_stage,new_stage,old_team,new_team
+2026-11-16,v1.0,v1.1,L0003,SQL,MQL,Inside Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0026,SQL,MQL,Enterprise Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0044,SQL,MQL,Enterprise Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0053,SQL,MQL,Enterprise Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0069,SQL,MQL,Inside Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0074,SQL,MQL,Enterprise Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0076,SQL,MQL,Enterprise Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0112,SQL,MQL,Inside Sales,Inside Sales
+2026-11-16,v1.0,v1.1,L0220,SQL,MQL,Inside Sales,Inside Sales
