@@ -1,0 +1,3475 @@
+{
+  "as_of": "2026-11-16",
+  "files": {
+    "leads.csv": {
+      "metadata": {
+        "file": "leads.csv",
+        "size_bytes": 34517,
+        "encoding": "utf-8 (no BOM)",
+        "has_utf8_bom": false,
+        "has_utf16_bom": false,
+        "delimiter": "','",
+        "raw_data_lines": 259,
+        "completely_blank_rows": 0,
+        "blank_row_numbers_sample": []
+      },
+      "shape": {
+        "rows": 259,
+        "columns": 13
+      },
+      "columns": {
+        "lead_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 259,
+          "distinct_raw": 259,
+          "min": "L0001",
+          "max": "L9009",
+          "top_10": [
+            {
+              "value": "L0001",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0002",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0003",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0004",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0005",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0006",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0007",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0008",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0009",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "L0010",
+              "count": 1,
+              "pct": 0.39
+            }
+          ]
+        },
+        "first_name": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 22,
+          "distinct_raw": 22,
+          "min": "Aarav",
+          "max": "Zara",
+          "top_10": [
+            {
+              "value": "Dev",
+              "count": 22,
+              "pct": 8.49
+            },
+            {
+              "value": "Emma",
+              "count": 17,
+              "pct": 6.56
+            },
+            {
+              "value": "Noah",
+              "count": 17,
+              "pct": 6.56
+            },
+            {
+              "value": "Hana",
+              "count": 17,
+              "pct": 6.56
+            },
+            {
+              "value": "Maya",
+              "count": 15,
+              "pct": 5.79
+            },
+            {
+              "value": "Kabir",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Omar",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Rohan",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Zara",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Sofia",
+              "count": 13,
+              "pct": 5.02
+            }
+          ]
+        },
+        "last_name": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 29,
+          "distinct_raw": 29,
+          "min": "Brown",
+          "max": "Walker",
+          "top_10": [
+            {
+              "value": "Brown",
+              "count": 20,
+              "pct": 7.72
+            },
+            {
+              "value": "Roy",
+              "count": 18,
+              "pct": 6.95
+            },
+            {
+              "value": "Costa",
+              "count": 16,
+              "pct": 6.18
+            },
+            {
+              "value": "Kapoor",
+              "count": 16,
+              "pct": 6.18
+            },
+            {
+              "value": "Khan",
+              "count": 15,
+              "pct": 5.79
+            },
+            {
+              "value": "Das",
+              "count": 15,
+              "pct": 5.79
+            },
+            {
+              "value": "Smith",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Patel",
+              "count": 14,
+              "pct": 5.41
+            },
+            {
+              "value": "Silva",
+              "count": 13,
+              "pct": 5.02
+            },
+            {
+              "value": "M\u00fcller",
+              "count": 13,
+              "pct": 5.02
+            }
+          ]
+        },
+        "email": {
+          "empty_count": 5,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 5,
+          "total_null_pct": 1.93,
+          "leading_trailing_ws_count": 5,
+          "leading_trailing_ws_examples": [
+            "'  HANA.PATEL@BRIGHT-WORKS-57.EXAMPLE.COM '",
+            "'  DEV.SILVA@SUMMIT-WORKS-27.EXAMPLE.COM '",
+            "'  NOAH.LEE@ZEN-FOODS-47.EXAMPLE.COM '",
+            "'  SOFIA.PATEL@ZEN-FOODS-85.EXAMPLE.COM '",
+            "'  DEV.ROY@NOVA-FOODS-46.EXAMPLE.COM '"
+          ],
+          "distinct_non_null": 254,
+          "distinct_raw": 255,
+          "min": "  DEV.ROY@NOVA-FOODS-46.EXAMPLE.COM ",
+          "max": "zara.walker@zen-labs-30.example.com",
+          "top_10": [
+            {
+              "value": "emma.roy@zen-studio-41.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "priya.fox@summit-finance-27.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "kabir.silva@cedar-studio-2.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "omar.costa@summit-systems-21.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "lucas.smith@nova-finance-83.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "noah.brown@cedar-foods-87.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "nina.fox@north-works-54.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "arjun.silva@zen-finance-97.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "nina.mehta@nova-works-10.example.com",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "rohan.costa@pioneer-studio-78.example.com",
+              "count": 1,
+              "pct": 0.39
+            }
+          ]
+        },
+        "phone": {
+          "empty_count": 82,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 82,
+          "total_null_pct": 31.66,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 112,
+          "distinct_raw": 113,
+          "min": "(204) 555-6131",
+          "max": "12345",
+          "top_10": [
+            {
+              "value": "12345",
+              "count": 66,
+              "pct": 25.48
+            },
+            {
+              "value": "(885) 555-6147",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "+91 9877834855",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "+91 9820099059",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "(239) 555-8711",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "(588) 555-6363",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "+91 9814164775",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "(275) 555-1878",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "(957) 555-2625",
+              "count": 1,
+              "pct": 0.39
+            },
+            {
+              "value": "+91 9864807553",
+              "count": 1,
+              "pct": 0.39
+            }
+          ]
+        },
+        "company": {
+          "empty_count": 5,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 5,
+          "total_null_pct": 1.93,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 241,
+          "distinct_raw": 242,
+          "min": "Apex Finance 36",
+          "max": "Zen Works 99",
+          "top_10": [
+            {
+              "value": "Test Co",
+              "count": 4,
+              "pct": 1.54
+            },
+            {
+              "value": "Nova Works 38",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Zen Labs 41",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Summit Works 27",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Zen Foods 47",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Orbit Logistics 34",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Cedar Studio 72",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Bright Works 57",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Zen Foods 85",
+              "count": 2,
+              "pct": 0.77
+            },
+            {
+              "value": "Pioneer Labs 57",
+              "count": 2,
+              "pct": 0.77
+            }
+          ]
+        },
+        "company_size": {
+          "empty_count": 18,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 18,
+          "total_null_pct": 6.95,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 11,
+          "distinct_raw": 12,
+          "min": 10.0,
+          "max": 3000.0,
+          "top_10": [
+            {
+              "value": "150",
+              "count": 29,
+              "pct": 11.2
+            },
+            {
+              "value": "650",
+              "count": 26,
+              "pct": 10.04
+            },
+            {
+              "value": "12",
+              "count": 26,
+              "pct": 10.04
+            },
+            {
+              "value": "1200",
+              "count": 25,
+              "pct": 9.65
+            },
+            {
+              "value": "250",
+              "count": 25,
+              "pct": 9.65
+            },
+            {
+              "value": "3000",
+              "count": 23,
+              "pct": 8.88
+            },
+            {
+              "value": "400",
+              "count": 23,
+              "pct": 8.88
+            },
+            {
+              "value": "80",
+              "count": 21,
+              "pct": 8.11
+            },
+            {
+              "value": "25",
+              "count": 20,
+              "pct": 7.72
+            },
+            {
+              "value": "40",
+              "count": 19,
+              "pct": 7.34
+            }
+          ]
+        },
+        "industry": {
+          "empty_count": 5,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 5,
+          "total_null_pct": 1.93,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 6,
+          "distinct_raw": 7,
+          "min": "Education",
+          "max": "Software",
+          "top_10": [
+            {
+              "value": "Manufacturing",
+              "count": 46,
+              "pct": 17.76
+            },
+            {
+              "value": "Software",
+              "count": 45,
+              "pct": 17.37
+            },
+            {
+              "value": "Retail",
+              "count": 43,
+              "pct": 16.6
+            },
+            {
+              "value": "Healthcare",
+              "count": 42,
+              "pct": 16.22
+            },
+            {
+              "value": "Financial Services",
+              "count": 40,
+              "pct": 15.44
+            },
+            {
+              "value": "Education",
+              "count": 38,
+              "pct": 14.67
+            }
+          ]
+        },
+        "country": {
+          "empty_count": 5,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 5,
+          "total_null_pct": 1.93,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 10,
+          "distinct_raw": 11,
+          "min": "Germany",
+          "max": "india",
+          "top_10": [
+            {
+              "value": "India",
+              "count": 31,
+              "pct": 11.97
+            },
+            {
+              "value": "USA",
+              "count": 30,
+              "pct": 11.58
+            },
+            {
+              "value": "india",
+              "count": 29,
+              "pct": 11.2
+            },
+            {
+              "value": "US",
+              "count": 27,
+              "pct": 10.42
+            },
+            {
+              "value": "UK",
+              "count": 26,
+              "pct": 10.04
+            },
+            {
+              "value": "United Kingdom",
+              "count": 25,
+              "pct": 9.65
+            },
+            {
+              "value": "IN",
+              "count": 25,
+              "pct": 9.65
+            },
+            {
+              "value": "United States",
+              "count": 21,
+              "pct": 8.11
+            },
+            {
+              "value": "Germany",
+              "count": 20,
+              "pct": 7.72
+            },
+            {
+              "value": "UAE",
+              "count": 20,
+              "pct": 7.72
+            }
+          ]
+        },
+        "source": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 7,
+          "distinct_raw": 7,
+          "min": "Outbound",
+          "max": "Website",
+          "top_10": [
+            {
+              "value": "Website",
+              "count": 48,
+              "pct": 18.53
+            },
+            {
+              "value": "Webinar",
+              "count": 36,
+              "pct": 13.9
+            },
+            {
+              "value": "Partner",
+              "count": 36,
+              "pct": 13.9
+            },
+            {
+              "value": "Paid Search",
+              "count": 35,
+              "pct": 13.51
+            },
+            {
+              "value": "Referral",
+              "count": 35,
+              "pct": 13.51
+            },
+            {
+              "value": "Trade Show",
+              "count": 35,
+              "pct": 13.51
+            },
+            {
+              "value": "Outbound",
+              "count": 34,
+              "pct": 13.13
+            }
+          ]
+        },
+        "lead_status": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 17,
+          "distinct_raw": 17,
+          "min": "CONVERTED",
+          "max": "working",
+          "top_10": [
+            {
+              "value": "New",
+              "count": 83,
+              "pct": 32.05
+            },
+            {
+              "value": "Converted",
+              "count": 57,
+              "pct": 22.01
+            },
+            {
+              "value": "Qualified",
+              "count": 38,
+              "pct": 14.67
+            },
+            {
+              "value": "Working",
+              "count": 20,
+              "pct": 7.72
+            },
+            {
+              "value": "new",
+              "count": 12,
+              "pct": 4.63
+            },
+            {
+              "value": "Disqualified",
+              "count": 11,
+              "pct": 4.25
+            },
+            {
+              "value": "qualified",
+              "count": 7,
+              "pct": 2.7
+            },
+            {
+              "value": "NEW",
+              "count": 6,
+              "pct": 2.32
+            },
+            {
+              "value": "Lost",
+              "count": 5,
+              "pct": 1.93
+            },
+            {
+              "value": "QUALIFIED",
+              "count": 4,
+              "pct": 1.54
+            }
+          ]
+        },
+        "created_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 189,
+          "distinct_raw": 189,
+          "min": "2025-04-01",
+          "max": "2026-11-15",
+          "top_10": [
+            {
+              "value": "2026-11-12",
+              "count": 7,
+              "pct": 2.7
+            },
+            {
+              "value": "2026-09-08",
+              "count": 6,
+              "pct": 2.32
+            },
+            {
+              "value": "2026-10-22",
+              "count": 5,
+              "pct": 1.93
+            },
+            {
+              "value": "2026-10-13",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-06-02",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-09-09",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-10-19",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-08-11",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-10-23",
+              "count": 3,
+              "pct": 1.16
+            },
+            {
+              "value": "2026-09-14",
+              "count": 3,
+              "pct": 1.16
+            }
+          ]
+        },
+        "owner": {
+          "empty_count": 87,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 87,
+          "total_null_pct": 33.59,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 4,
+          "distinct_raw": 5,
+          "min": "a.rao",
+          "max": "s.ali",
+          "top_10": [
+            {
+              "value": "m.chen",
+              "count": 46,
+              "pct": 17.76
+            },
+            {
+              "value": "k.dsouza",
+              "count": 43,
+              "pct": 16.6
+            },
+            {
+              "value": "s.ali",
+              "count": 42,
+              "pct": 16.22
+            },
+            {
+              "value": "a.rao",
+              "count": 41,
+              "pct": 15.83
+            }
+          ]
+        }
+      }
+    },
+    "activities.csv": {
+      "metadata": {
+        "file": "activities.csv",
+        "size_bytes": 32718,
+        "encoding": "utf-8 (no BOM)",
+        "has_utf8_bom": false,
+        "has_utf16_bom": false,
+        "delimiter": "','",
+        "raw_data_lines": 963,
+        "completely_blank_rows": 0,
+        "blank_row_numbers_sample": []
+      },
+      "shape": {
+        "rows": 963,
+        "columns": 4
+      },
+      "columns": {
+        "activity_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 957,
+          "distinct_raw": 957,
+          "min": "A00001",
+          "max": "A00957",
+          "top_10": [
+            {
+              "value": "A00317",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00586",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00646",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00725",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00791",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00816",
+              "count": 2,
+              "pct": 0.21
+            },
+            {
+              "value": "A00001",
+              "count": 1,
+              "pct": 0.1
+            },
+            {
+              "value": "A00002",
+              "count": 1,
+              "pct": 0.1
+            },
+            {
+              "value": "A00003",
+              "count": 1,
+              "pct": 0.1
+            },
+            {
+              "value": "A00004",
+              "count": 1,
+              "pct": 0.1
+            }
+          ]
+        },
+        "lead_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 232,
+          "distinct_raw": 232,
+          "min": "L0001",
+          "max": "L9009",
+          "top_10": [
+            {
+              "value": "L0048",
+              "count": 14,
+              "pct": 1.45
+            },
+            {
+              "value": "L0105",
+              "count": 14,
+              "pct": 1.45
+            },
+            {
+              "value": "L0079",
+              "count": 13,
+              "pct": 1.35
+            },
+            {
+              "value": "L0023",
+              "count": 12,
+              "pct": 1.25
+            },
+            {
+              "value": "L0186",
+              "count": 12,
+              "pct": 1.25
+            },
+            {
+              "value": "L0060",
+              "count": 11,
+              "pct": 1.14
+            },
+            {
+              "value": "L0096",
+              "count": 11,
+              "pct": 1.14
+            },
+            {
+              "value": "L0117",
+              "count": 11,
+              "pct": 1.14
+            },
+            {
+              "value": "L0192",
+              "count": 11,
+              "pct": 1.14
+            },
+            {
+              "value": "L0209",
+              "count": 11,
+              "pct": 1.14
+            }
+          ]
+        },
+        "activity_type": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 6,
+          "distinct_raw": 6,
+          "min": "call",
+          "max": "web_visit",
+          "top_10": [
+            {
+              "value": "web_visit",
+              "count": 364,
+              "pct": 37.8
+            },
+            {
+              "value": "email_open",
+              "count": 201,
+              "pct": 20.87
+            },
+            {
+              "value": "form_submit",
+              "count": 132,
+              "pct": 13.71
+            },
+            {
+              "value": "call",
+              "count": 114,
+              "pct": 11.84
+            },
+            {
+              "value": "meeting",
+              "count": 97,
+              "pct": 10.07
+            },
+            {
+              "value": "demo_request",
+              "count": 55,
+              "pct": 5.71
+            }
+          ]
+        },
+        "activity_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 237,
+          "distinct_raw": 237,
+          "min": "2025-10-17",
+          "max": "2026-12-23",
+          "top_10": [
+            {
+              "value": "2026-10-02",
+              "count": 22,
+              "pct": 2.28
+            },
+            {
+              "value": "2026-11-15",
+              "count": 22,
+              "pct": 2.28
+            },
+            {
+              "value": "2026-10-27",
+              "count": 21,
+              "pct": 2.18
+            },
+            {
+              "value": "2026-11-14",
+              "count": 20,
+              "pct": 2.08
+            },
+            {
+              "value": "2026-11-07",
+              "count": 20,
+              "pct": 2.08
+            },
+            {
+              "value": "2026-10-24",
+              "count": 20,
+              "pct": 2.08
+            },
+            {
+              "value": "2026-10-26",
+              "count": 17,
+              "pct": 1.77
+            },
+            {
+              "value": "2026-11-09",
+              "count": 16,
+              "pct": 1.66
+            },
+            {
+              "value": "2026-10-06",
+              "count": 16,
+              "pct": 1.66
+            },
+            {
+              "value": "2026-10-19",
+              "count": 16,
+              "pct": 1.66
+            }
+          ]
+        }
+      }
+    },
+    "opportunities.csv": {
+      "metadata": {
+        "file": "opportunities.csv",
+        "size_bytes": 4173,
+        "encoding": "utf-8 (no BOM)",
+        "has_utf8_bom": false,
+        "has_utf16_bom": false,
+        "delimiter": "','",
+        "raw_data_lines": 99,
+        "completely_blank_rows": 0,
+        "blank_row_numbers_sample": []
+      },
+      "shape": {
+        "rows": 99,
+        "columns": 5
+      },
+      "columns": {
+        "opp_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 99,
+          "distinct_raw": 99,
+          "min": "P00001",
+          "max": "P00099",
+          "top_10": [
+            {
+              "value": "P00001",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00002",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00003",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00004",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00005",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00006",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00007",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00008",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00009",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "P00010",
+              "count": 1,
+              "pct": 1.01
+            }
+          ]
+        },
+        "lead_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 99,
+          "distinct_raw": 99,
+          "min": "L0001",
+          "max": "L0240",
+          "top_10": [
+            {
+              "value": "L0001",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0005",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0006",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0015",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0016",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0018",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0019",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0021",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0022",
+              "count": 1,
+              "pct": 1.01
+            },
+            {
+              "value": "L0025",
+              "count": 1,
+              "pct": 1.01
+            }
+          ]
+        },
+        "stage": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 5,
+          "distinct_raw": 5,
+          "min": "Closed Lost",
+          "max": "Qualification",
+          "top_10": [
+            {
+              "value": "Closed Won",
+              "count": 62,
+              "pct": 62.63
+            },
+            {
+              "value": "Closed Lost",
+              "count": 14,
+              "pct": 14.14
+            },
+            {
+              "value": "Qualification",
+              "count": 9,
+              "pct": 9.09
+            },
+            {
+              "value": "Negotiation",
+              "count": 8,
+              "pct": 8.08
+            },
+            {
+              "value": "Proposal",
+              "count": 6,
+              "pct": 6.06
+            }
+          ]
+        },
+        "amount": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 20,
+          "distinct_raw": 20,
+          "min": 5000.0,
+          "max": 120000.0,
+          "top_10": [
+            {
+              "value": "12000",
+              "count": 15,
+              "pct": 15.15
+            },
+            {
+              "value": "5000",
+              "count": 11,
+              "pct": 11.11
+            },
+            {
+              "value": "120000",
+              "count": 11,
+              "pct": 11.11
+            },
+            {
+              "value": "24000",
+              "count": 11,
+              "pct": 11.11
+            },
+            {
+              "value": "60000",
+              "count": 7,
+              "pct": 7.07
+            },
+            {
+              "value": "30000",
+              "count": 6,
+              "pct": 6.06
+            },
+            {
+              "value": "48000",
+              "count": 5,
+              "pct": 5.05
+            },
+            {
+              "value": "10000",
+              "count": 5,
+              "pct": 5.05
+            },
+            {
+              "value": "80000",
+              "count": 5,
+              "pct": 5.05
+            },
+            {
+              "value": "15000",
+              "count": 4,
+              "pct": 4.04
+            }
+          ]
+        },
+        "close_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 90,
+          "distinct_raw": 90,
+          "min": "2025-01-30",
+          "max": "2027-03-10",
+          "top_10": [
+            {
+              "value": "2026-10-30",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2025-04-06",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2026-04-10",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2027-02-16",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2026-10-28",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2026-11-10",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2025-11-23",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2026-11-07",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "2025-04-13",
+              "count": 2,
+              "pct": 2.02
+            },
+            {
+              "value": "11/08/2026",
+              "count": 1,
+              "pct": 1.01
+            }
+          ]
+        }
+      }
+    },
+    "orders.csv": {
+      "metadata": {
+        "file": "orders.csv",
+        "size_bytes": 2893,
+        "encoding": "utf-8 (no BOM)",
+        "has_utf8_bom": false,
+        "has_utf16_bom": false,
+        "delimiter": "','",
+        "raw_data_lines": 68,
+        "completely_blank_rows": 0,
+        "blank_row_numbers_sample": []
+      },
+      "shape": {
+        "rows": 68,
+        "columns": 5
+      },
+      "columns": {
+        "order_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 68,
+          "distinct_raw": 68,
+          "min": "O00001",
+          "max": "O00068",
+          "top_10": [
+            {
+              "value": "O00001",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00002",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00003",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00004",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00005",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00006",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00007",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00008",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00009",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "O00010",
+              "count": 1,
+              "pct": 1.47
+            }
+          ]
+        },
+        "lead_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 64,
+          "distinct_raw": 64,
+          "min": "L0001",
+          "max": "L7772",
+          "top_10": [
+            {
+              "value": "L0058",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "L0103",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "L0148",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "L0218",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "L0001",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "L0005",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "L0006",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "L0015",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "L0019",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "L0021",
+              "count": 1,
+              "pct": 1.47
+            }
+          ]
+        },
+        "order_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 62,
+          "distinct_raw": 62,
+          "min": "2025-01-30",
+          "max": "2026-11-12",
+          "top_10": [
+            {
+              "value": "2026-10-30",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2025-04-06",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-04-10",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-10-28",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2025-11-23",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-11-07",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-08-11",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "2026-04-05",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "27/10/2026",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "2025-12-25",
+              "count": 1,
+              "pct": 1.47
+            }
+          ]
+        },
+        "amount": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 12,
+          "distinct_raw": 12,
+          "min": 5000.0,
+          "max": 120000.0,
+          "top_10": [
+            {
+              "value": "12000",
+              "count": 15,
+              "pct": 22.06
+            },
+            {
+              "value": "24000",
+              "count": 13,
+              "pct": 19.12
+            },
+            {
+              "value": "120000",
+              "count": 11,
+              "pct": 16.18
+            },
+            {
+              "value": "5000",
+              "count": 10,
+              "pct": 14.71
+            },
+            {
+              "value": "60000",
+              "count": 7,
+              "pct": 10.29
+            },
+            {
+              "value": "$60,000",
+              "count": 3,
+              "pct": 4.41
+            },
+            {
+              "value": "$120,000",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "$5,000",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "$12,000",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "$24,000",
+              "count": 1,
+              "pct": 1.47
+            }
+          ]
+        },
+        "contract_end_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 61,
+          "distinct_raw": 61,
+          "min": "2026-01-30",
+          "max": "2027-11-12",
+          "top_10": [
+            {
+              "value": "2027-10-27",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-04-06",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2027-04-10",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2027-10-28",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2026-11-23",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2027-11-07",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "2027-09-12",
+              "count": 2,
+              "pct": 2.94
+            },
+            {
+              "value": "30/10/2027",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "2027-08-11",
+              "count": 1,
+              "pct": 1.47
+            },
+            {
+              "value": "2027-04-05",
+              "count": 1,
+              "pct": 1.47
+            }
+          ]
+        }
+      }
+    },
+    "tickets.csv": {
+      "metadata": {
+        "file": "tickets.csv",
+        "size_bytes": 3032,
+        "encoding": "utf-8 (no BOM)",
+        "has_utf8_bom": false,
+        "has_utf16_bom": false,
+        "delimiter": "','",
+        "raw_data_lines": 82,
+        "completely_blank_rows": 0,
+        "blank_row_numbers_sample": []
+      },
+      "shape": {
+        "rows": 82,
+        "columns": 5
+      },
+      "columns": {
+        "ticket_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 82,
+          "distinct_raw": 82,
+          "min": "T00001",
+          "max": "T00082",
+          "top_10": [
+            {
+              "value": "T00001",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00002",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00003",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00004",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00005",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00006",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00007",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00008",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00009",
+              "count": 1,
+              "pct": 1.22
+            },
+            {
+              "value": "T00010",
+              "count": 1,
+              "pct": 1.22
+            }
+          ]
+        },
+        "lead_id": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 51,
+          "distinct_raw": 51,
+          "min": "L0001",
+          "max": "L7773",
+          "top_10": [
+            {
+              "value": "L0005",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "L0118",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "L0187",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "L0218",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "L0001",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "L0019",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "L0021",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "L0031",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "L0032",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "L0037",
+              "count": 2,
+              "pct": 2.44
+            }
+          ]
+        },
+        "opened_date": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 70,
+          "distinct_raw": 70,
+          "min": "2026-01-23",
+          "max": "2026-11-14",
+          "top_10": [
+            {
+              "value": "2026-11-09",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "2026-11-11",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "2026-08-19",
+              "count": 3,
+              "pct": 3.66
+            },
+            {
+              "value": "2026-05-07",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-08-05",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-10-30",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-03-11",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-05-28",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-11-08",
+              "count": 2,
+              "pct": 2.44
+            },
+            {
+              "value": "2026-07-31",
+              "count": 1,
+              "pct": 1.22
+            }
+          ]
+        },
+        "status": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 4,
+          "distinct_raw": 4,
+          "min": "Closed",
+          "max": "Pending",
+          "top_10": [
+            {
+              "value": "Closed",
+              "count": 64,
+              "pct": 78.05
+            },
+            {
+              "value": "Open",
+              "count": 8,
+              "pct": 9.76
+            },
+            {
+              "value": "Pending",
+              "count": 7,
+              "pct": 8.54
+            },
+            {
+              "value": "Escalated",
+              "count": 3,
+              "pct": 3.66
+            }
+          ]
+        },
+        "severity": {
+          "empty_count": 0,
+          "whitespace_only_count": 0,
+          "hidden_null_count": 0,
+          "hidden_null_examples": [],
+          "total_null_or_hidden": 0,
+          "total_null_pct": 0.0,
+          "leading_trailing_ws_count": 0,
+          "leading_trailing_ws_examples": [],
+          "distinct_non_null": 3,
+          "distinct_raw": 3,
+          "min": "High",
+          "max": "Medium",
+          "top_10": [
+            {
+              "value": "High",
+              "count": 35,
+              "pct": 42.68
+            },
+            {
+              "value": "Medium",
+              "count": 26,
+              "pct": 31.71
+            },
+            {
+              "value": "Low",
+              "count": 21,
+              "pct": 25.61
+            }
+          ]
+        }
+      }
+    }
+  },
+  "leads_checks": {
+    "email": {
+      "contains_spaces": {
+        "count": 6,
+        "pct": 2.32,
+        "examples": [
+          "'  HANA.PATEL@BRIGHT-WORKS-57.EXAMPLE.COM '",
+          "'  DEV.SILVA@SUMMIT-WORKS-27.EXAMPLE.COM '",
+          "'  NOAH.LEE@ZEN-FOODS-47.EXAMPLE.COM '",
+          "'  SOFIA.PATEL@ZEN-FOODS-85.EXAMPLE.COM '",
+          "'  DEV.ROY@NOVA-FOODS-46.EXAMPLE.COM '"
+        ]
+      },
+      "has_uppercase": {
+        "count": 10,
+        "pct": 3.86,
+        "examples": [
+          "Liam.Muller@Orbit-Logistics-34.Example.Com",
+          "  HANA.PATEL@BRIGHT-WORKS-57.EXAMPLE.COM ",
+          "Isha.Singh@Pioneer-Labs-57.Example.Com",
+          "  DEV.SILVA@SUMMIT-WORKS-27.EXAMPLE.COM ",
+          "Lucas.Nguyen@Nova-Works-38.Example.Com"
+        ]
+      },
+      "invalid_syntax": {
+        "count": 2,
+        "pct": 0.77,
+        "examples": [
+          "a@b",
+          "x y@z.com"
+        ]
+      },
+      "missing": {
+        "count": 5,
+        "pct": 1.93,
+        "examples": [
+          "''"
+        ]
+      },
+      "multiple_at_symbols": {
+        "count": 1,
+        "pct": 0.39,
+        "examples": [
+          "john.doe@@mail.com"
+        ]
+      },
+      "no_at_symbol": {
+        "count": 1,
+        "pct": 0.39,
+        "examples": [
+          "no-at-sign.com"
+        ]
+      },
+      "test_or_fake_domain": {
+        "count": 250,
+        "pct": 96.53,
+        "examples": [
+          "emma.roy@zen-studio-41.example.com",
+          "priya.fox@summit-finance-27.example.com",
+          "kabir.silva@cedar-studio-2.example.com",
+          "omar.costa@summit-systems-21.example.com",
+          "lucas.smith@nova-finance-83.example.com"
+        ]
+      }
+    },
+    "email_domains_top_15": [
+      {
+        "domain": "nova-works-38.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "zen-labs-41.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "summit-works-27.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "zen-foods-47.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "orbit-logistics-34.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "cedar-studio-72.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "bright-works-57.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "zen-foods-85.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "pioneer-labs-57.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "nova-foods-46.example.com",
+        "count": 2,
+        "pct": 0.77
+      },
+      {
+        "domain": "zen-studio-41.example.com",
+        "count": 1,
+        "pct": 0.39
+      },
+      {
+        "domain": "summit-finance-27.example.com",
+        "count": 1,
+        "pct": 0.39
+      },
+      {
+        "domain": "cedar-studio-2.example.com",
+        "count": 1,
+        "pct": 0.39
+      },
+      {
+        "domain": "summit-systems-21.example.com",
+        "count": 1,
+        "pct": 0.39
+      },
+      {
+        "domain": "nova-finance-83.example.com",
+        "count": 1,
+        "pct": 0.39
+      }
+    ],
+    "phone_formats": [
+      {
+        "format": "null_or_empty",
+        "count": 82,
+        "pct": 31.66
+      },
+      {
+        "format": "digits_or_other_plain",
+        "count": 66,
+        "pct": 25.48
+      },
+      {
+        "format": "starts_with_+91",
+        "count": 64,
+        "pct": 24.71
+      },
+      {
+        "format": "has_brackets",
+        "count": 47,
+        "pct": 18.15
+      }
+    ],
+    "phone_issues": {
+      "null_or_empty": {
+        "count": 82,
+        "pct": 31.66,
+        "examples": [
+          "''"
+        ]
+      },
+      "sequential_placeholder": {
+        "count": 66,
+        "pct": 25.48,
+        "examples": [
+          "12345"
+        ]
+      },
+      "too_short_lt_10_digits": {
+        "count": 66,
+        "pct": 25.48,
+        "examples": [
+          "12345"
+        ]
+      }
+    },
+    "created_date_formats": [
+      {
+        "format": "YYYY-MM-DD",
+        "count": 241,
+        "pct": 93.05
+      },
+      {
+        "format": "DD/MM/YYYY",
+        "count": 11,
+        "pct": 4.25
+      },
+      {
+        "format": "DD-Mon-YYYY",
+        "count": 7,
+        "pct": 2.7
+      }
+    ],
+    "created_date_issues": {
+      "ambiguous_dd_mm_vs_mm_dd": {
+        "count": 6,
+        "pct": 2.32,
+        "examples": [
+          "01/09/2026",
+          "06/07/2026",
+          "05/07/2026",
+          "12/08/2025",
+          "06/09/2026"
+        ]
+      }
+    },
+    "categorical_variants": {
+      "country": [
+        {
+          "value": "India",
+          "raw": "India",
+          "count": 31,
+          "pct": 11.97
+        },
+        {
+          "value": "USA",
+          "raw": "USA",
+          "count": 30,
+          "pct": 11.58
+        },
+        {
+          "value": "india",
+          "raw": "india",
+          "count": 29,
+          "pct": 11.2
+        },
+        {
+          "value": "US",
+          "raw": "US",
+          "count": 27,
+          "pct": 10.42
+        },
+        {
+          "value": "UK",
+          "raw": "UK",
+          "count": 26,
+          "pct": 10.04
+        },
+        {
+          "value": "United Kingdom",
+          "raw": "United Kingdom",
+          "count": 25,
+          "pct": 9.65
+        },
+        {
+          "value": "IN",
+          "raw": "IN",
+          "count": 25,
+          "pct": 9.65
+        },
+        {
+          "value": "United States",
+          "raw": "United States",
+          "count": 21,
+          "pct": 8.11
+        },
+        {
+          "value": "Germany",
+          "raw": "Germany",
+          "count": 20,
+          "pct": 7.72
+        },
+        {
+          "value": "UAE",
+          "raw": "UAE",
+          "count": 20,
+          "pct": 7.72
+        },
+        {
+          "value": "''",
+          "raw": "",
+          "count": 5,
+          "pct": 1.93
+        }
+      ],
+      "industry": [
+        {
+          "value": "Manufacturing",
+          "raw": "Manufacturing",
+          "count": 46,
+          "pct": 17.76
+        },
+        {
+          "value": "Software",
+          "raw": "Software",
+          "count": 45,
+          "pct": 17.37
+        },
+        {
+          "value": "Retail",
+          "raw": "Retail",
+          "count": 43,
+          "pct": 16.6
+        },
+        {
+          "value": "Healthcare",
+          "raw": "Healthcare",
+          "count": 42,
+          "pct": 16.22
+        },
+        {
+          "value": "Financial Services",
+          "raw": "Financial Services",
+          "count": 40,
+          "pct": 15.44
+        },
+        {
+          "value": "Education",
+          "raw": "Education",
+          "count": 38,
+          "pct": 14.67
+        },
+        {
+          "value": "''",
+          "raw": "",
+          "count": 5,
+          "pct": 1.93
+        }
+      ],
+      "lead_status": [
+        {
+          "value": "New",
+          "raw": "New",
+          "count": 83,
+          "pct": 32.05
+        },
+        {
+          "value": "Converted",
+          "raw": "Converted",
+          "count": 57,
+          "pct": 22.01
+        },
+        {
+          "value": "Qualified",
+          "raw": "Qualified",
+          "count": 38,
+          "pct": 14.67
+        },
+        {
+          "value": "Working",
+          "raw": "Working",
+          "count": 20,
+          "pct": 7.72
+        },
+        {
+          "value": "new",
+          "raw": "new",
+          "count": 12,
+          "pct": 4.63
+        },
+        {
+          "value": "Disqualified",
+          "raw": "Disqualified",
+          "count": 11,
+          "pct": 4.25
+        },
+        {
+          "value": "qualified",
+          "raw": "qualified",
+          "count": 7,
+          "pct": 2.7
+        },
+        {
+          "value": "NEW",
+          "raw": "NEW",
+          "count": 6,
+          "pct": 2.32
+        },
+        {
+          "value": "Lost",
+          "raw": "Lost",
+          "count": 5,
+          "pct": 1.93
+        },
+        {
+          "value": "QUALIFIED",
+          "raw": "QUALIFIED",
+          "count": 4,
+          "pct": 1.54
+        },
+        {
+          "value": "converted",
+          "raw": "converted",
+          "count": 4,
+          "pct": 1.54
+        },
+        {
+          "value": "CONVERTED",
+          "raw": "CONVERTED",
+          "count": 3,
+          "pct": 1.16
+        },
+        {
+          "value": "working",
+          "raw": "working",
+          "count": 3,
+          "pct": 1.16
+        },
+        {
+          "value": "lost",
+          "raw": "lost",
+          "count": 2,
+          "pct": 0.77
+        },
+        {
+          "value": "WORKING",
+          "raw": "WORKING",
+          "count": 2,
+          "pct": 0.77
+        },
+        {
+          "value": "DISQUALIFIED",
+          "raw": "DISQUALIFIED",
+          "count": 1,
+          "pct": 0.39
+        },
+        {
+          "value": "LOST",
+          "raw": "LOST",
+          "count": 1,
+          "pct": 0.39
+        }
+      ],
+      "source": [
+        {
+          "value": "Website",
+          "raw": "Website",
+          "count": 48,
+          "pct": 18.53
+        },
+        {
+          "value": "Webinar",
+          "raw": "Webinar",
+          "count": 36,
+          "pct": 13.9
+        },
+        {
+          "value": "Partner",
+          "raw": "Partner",
+          "count": 36,
+          "pct": 13.9
+        },
+        {
+          "value": "Paid Search",
+          "raw": "Paid Search",
+          "count": 35,
+          "pct": 13.51
+        },
+        {
+          "value": "Referral",
+          "raw": "Referral",
+          "count": 35,
+          "pct": 13.51
+        },
+        {
+          "value": "Trade Show",
+          "raw": "Trade Show",
+          "count": 35,
+          "pct": 13.51
+        },
+        {
+          "value": "Outbound",
+          "raw": "Outbound",
+          "count": 34,
+          "pct": 13.13
+        }
+      ],
+      "owner": [
+        {
+          "value": "''",
+          "raw": "",
+          "count": 87,
+          "pct": 33.59
+        },
+        {
+          "value": "m.chen",
+          "raw": "m.chen",
+          "count": 46,
+          "pct": 17.76
+        },
+        {
+          "value": "k.dsouza",
+          "raw": "k.dsouza",
+          "count": 43,
+          "pct": 16.6
+        },
+        {
+          "value": "s.ali",
+          "raw": "s.ali",
+          "count": 42,
+          "pct": 16.22
+        },
+        {
+          "value": "a.rao",
+          "raw": "a.rao",
+          "count": 41,
+          "pct": 15.83
+        }
+      ],
+      "state": "column_not_present_in_leads_csv",
+      "city": "column_not_present_in_leads_csv"
+    },
+    "duplicates": {
+      "exact_duplicate_rows": {
+        "count": 0,
+        "pct": 0.0,
+        "examples": []
+      },
+      "exact_duplicate_rows_excluding_lead_id": {
+        "count": 0,
+        "pct": 0.0,
+        "examples": []
+      },
+      "duplicate_primary_keys": {
+        "count": 0,
+        "pct": 0.0,
+        "examples": []
+      },
+      "duplicate_email_clusters": 10,
+      "duplicate_email_rows": 20,
+      "duplicate_email_extra_rows": 10,
+      "duplicate_email_examples": [
+        "dev.roy@nova-foods-46.example.com: ['L0211', 'L9009']",
+        "dev.silva@summit-works-27.example.com: ['L0064', 'L9003']",
+        "ethan.muller@zen-labs-41.example.com: ['L0050', 'L9008']",
+        "hana.patel@bright-works-57.example.com: ['L0134', 'L9001']",
+        "isha.singh@pioneer-labs-57.example.com: ['L0189', 'L9002']"
+      ],
+      "duplicate_plus_stripped_email_clusters": 10,
+      "duplicate_plus_stripped_email_extra_rows": 10,
+      "duplicate_phone_clusters_valid_phones_only": 0,
+      "duplicate_phone_rows_valid_phones_only": 0,
+      "duplicate_phone_examples": [],
+      "conflicting_email_duplicates": {
+        "count": 0,
+        "pct_of_dup_clusters": 0.0,
+        "examples": []
+      },
+      "email_cluster_size_distribution": {
+        "2": 244
+      },
+      "combined_email_phone_cluster_size_distribution": {
+        "1": 239,
+        "2": 10
+      },
+      "combined_unique_entities": 249,
+      "combined_non_survivor_lead_ids": 10
+    },
+    "company_size": {
+      "iqr_high_outliers": {
+        "count": 23,
+        "pct": 8.88,
+        "examples": [
+          "3000.0"
+        ]
+      },
+      "missing": {
+        "count": 18,
+        "pct": 6.95,
+        "examples": [
+          "L0023:''",
+          "L0028:''",
+          "L0034:''",
+          "L0045:''",
+          "L0081:''"
+        ]
+      }
+    }
+  },
+  "child_checks": {
+    "activities": {
+      "duplicates": {
+        "exact_duplicate_rows": {
+          "count": 12,
+          "pct": 1.25,
+          "examples": [
+            "A00317",
+            "A00586",
+            "A00646",
+            "A00725",
+            "A00791"
+          ]
+        },
+        "duplicate_primary_keys": {
+          "count": 12,
+          "pct": 1.25,
+          "examples": [
+            "A00317",
+            "A00586",
+            "A00646",
+            "A00725",
+            "A00791"
+          ]
+        }
+      },
+      "orphans": {
+        "missing_lead_id_rows": {
+          "count": 6,
+          "pct": 0.62,
+          "distinct_orphan_lead_ids": 6,
+          "examples": [
+            "A00948:L7771",
+            "A00949:L7772",
+            "A00950:L7773",
+            "A00951:L7774",
+            "A00952:L7775"
+          ]
+        },
+        "linked_to_non_survivor_duplicate_lead": {
+          "count": 20,
+          "pct": 2.08,
+          "examples": [
+            "A00923:L9000",
+            "A00924:L9000",
+            "A00925:L9001",
+            "A00926:L9001",
+            "A00927:L9002"
+          ]
+        }
+      },
+      "dates": {
+        "activity_date": {
+          "formats": [
+            {
+              "format": "YYYY-MM-DD",
+              "count": 841,
+              "pct": 87.33
+            },
+            {
+              "format": "DD-Mon-YYYY",
+              "count": 62,
+              "pct": 6.44
+            },
+            {
+              "format": "DD/MM/YYYY",
+              "count": 60,
+              "pct": 6.23
+            }
+          ],
+          "issues": {
+            "after_as_of": {
+              "count": 4,
+              "pct": 0.42,
+              "examples": [
+                "A00954:2026-12-23",
+                "A00955:2026-12-01",
+                "A00956:2026-12-18",
+                "A00957:2026-11-26"
+              ]
+            },
+            "ambiguous_dd_mm_vs_mm_dd": {
+              "count": 26,
+              "pct": 2.7,
+              "examples": [
+                "A00017:04/10/2026",
+                "A00057:12/10/2026",
+                "A00095:01/10/2026",
+                "A00104:07/10/2026",
+                "A00128:07/08/2026"
+              ]
+            },
+            "before_lead_created_date": {
+              "count": 64,
+              "pct": 6.65,
+              "examples": [
+                "A00048(L0017): 2026-09-27 < 2026-10-11",
+                "A00049(L0017): 2026-09-28 < 2026-10-11",
+                "A00106(L0034): 2026-04-20 < 2026-05-30",
+                "A00107(L0034): 2026-05-03 < 2026-05-30",
+                "A00153(L0046): 2026-10-02 < 2026-10-19"
+              ]
+            }
+          }
+        }
+      },
+      "categorical": {
+        "activity_type": {
+          "variants": [
+            {
+              "value": "web_visit",
+              "raw": "web_visit",
+              "count": 364,
+              "pct": 37.8
+            },
+            {
+              "value": "email_open",
+              "raw": "email_open",
+              "count": 201,
+              "pct": 20.87
+            },
+            {
+              "value": "form_submit",
+              "raw": "form_submit",
+              "count": 132,
+              "pct": 13.71
+            },
+            {
+              "value": "call",
+              "raw": "call",
+              "count": 114,
+              "pct": 11.84
+            },
+            {
+              "value": "meeting",
+              "raw": "meeting",
+              "count": 97,
+              "pct": 10.07
+            },
+            {
+              "value": "demo_request",
+              "raw": "demo_request",
+              "count": 55,
+              "pct": 5.71
+            }
+          ],
+          "case_inconsistent_with_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          },
+          "not_in_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          }
+        }
+      },
+      "logical_inconsistencies": {}
+    },
+    "opportunities": {
+      "duplicates": {
+        "exact_duplicate_rows": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "duplicate_primary_keys": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "orphans": {
+        "missing_lead_id_rows": {
+          "count": 0,
+          "pct": 0.0,
+          "distinct_orphan_lead_ids": 0,
+          "examples": []
+        },
+        "linked_to_non_survivor_duplicate_lead": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "dates": {
+        "close_date": {
+          "formats": [
+            {
+              "format": "YYYY-MM-DD",
+              "count": 85,
+              "pct": 85.86
+            },
+            {
+              "format": "DD/MM/YYYY",
+              "count": 10,
+              "pct": 10.1
+            },
+            {
+              "format": "DD-Mon-YYYY",
+              "count": 4,
+              "pct": 4.04
+            }
+          ],
+          "issues": {
+            "after_as_of": {
+              "count": 23,
+              "pct": 23.23,
+              "examples": [
+                "P00005:2026-12-02",
+                "P00006:2027-02-23",
+                "P00015:2027-02-16",
+                "P00017:17/01/2027",
+                "P00021:2027-02-06"
+              ]
+            },
+            "ambiguous_dd_mm_vs_mm_dd": {
+              "count": 5,
+              "pct": 5.05,
+              "examples": [
+                "P00002:11/08/2026",
+                "P00036:02/02/2027",
+                "P00048:09/06/2026",
+                "P00054:03/12/2026",
+                "P00078:06/08/2026"
+              ]
+            },
+            "before_lead_created_date": {
+              "count": 33,
+              "pct": 33.33,
+              "examples": [
+                "P00003(L0006): 2026-04-05 < 2026-06-02",
+                "P00007(L0019): 2025-12-25 < 2026-02-23",
+                "P00008(L0021): 2026-01-04 < 2026-07-12",
+                "P00011(L0029): 2025-04-06 < 2026-01-28",
+                "P00014(L0032): 2026-04-10 < 2026-07-13"
+              ]
+            }
+          }
+        }
+      },
+      "amount": {
+        "currency_tokens": {
+          "$": 9
+        },
+        "issues": {
+          "has_comma": {
+            "count": 9,
+            "pct": 9.09,
+            "examples": [
+              "P00013:$60,000",
+              "P00016:$80,000",
+              "P00022:$60,000",
+              "P00023:$120,000",
+              "P00028:$60,000"
+            ]
+          },
+          "has_currency_symbol": {
+            "count": 9,
+            "pct": 9.09,
+            "examples": [
+              "P00013:$60,000",
+              "P00016:$80,000",
+              "P00022:$60,000",
+              "P00023:$120,000",
+              "P00028:$60,000"
+            ]
+          }
+        },
+        "iqr_summary": {
+          "q1": 12000.0,
+          "median": 24000.0,
+          "q3": 60000.0,
+          "iqr": 48000.0,
+          "low_fence": -60000.0,
+          "high_fence": 132000.0,
+          "outlier_count": 0,
+          "outlier_pct": 0.0,
+          "outlier_examples": []
+        }
+      },
+      "categorical": {
+        "stage": {
+          "variants": [
+            {
+              "value": "Closed Won",
+              "raw": "Closed Won",
+              "count": 62,
+              "pct": 62.63
+            },
+            {
+              "value": "Closed Lost",
+              "raw": "Closed Lost",
+              "count": 14,
+              "pct": 14.14
+            },
+            {
+              "value": "Qualification",
+              "raw": "Qualification",
+              "count": 9,
+              "pct": 9.09
+            },
+            {
+              "value": "Negotiation",
+              "raw": "Negotiation",
+              "count": 8,
+              "pct": 8.08
+            },
+            {
+              "value": "Proposal",
+              "raw": "Proposal",
+              "count": 6,
+              "pct": 6.06
+            }
+          ],
+          "case_inconsistent_with_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          },
+          "not_in_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          }
+        }
+      },
+      "logical_inconsistencies": {
+        "won_opportunity_without_positive_amount": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "closed_opportunity_with_future_close_date": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      }
+    },
+    "orders": {
+      "duplicates": {
+        "exact_duplicate_rows": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "duplicate_primary_keys": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "orphans": {
+        "missing_lead_id_rows": {
+          "count": 2,
+          "pct": 2.94,
+          "distinct_orphan_lead_ids": 2,
+          "examples": [
+            "O00067:L7771",
+            "O00068:L7772"
+          ]
+        },
+        "linked_to_non_survivor_duplicate_lead": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "dates": {
+        "order_date": {
+          "formats": [
+            {
+              "format": "YYYY-MM-DD",
+              "count": 63,
+              "pct": 92.65
+            },
+            {
+              "format": "DD/MM/YYYY",
+              "count": 3,
+              "pct": 4.41
+            },
+            {
+              "format": "DD-Mon-YYYY",
+              "count": 2,
+              "pct": 2.94
+            }
+          ],
+          "issues": {
+            "ambiguous_dd_mm_vs_mm_dd": {
+              "count": 1,
+              "pct": 1.47,
+              "examples": [
+                "O00036:10/11/2026"
+              ]
+            },
+            "before_lead_created_date": {
+              "count": 36,
+              "pct": 52.94,
+              "examples": [
+                "O00003(L0006): 2026-04-05 < 2026-06-02",
+                "O00005(L0019): 2025-12-25 < 2026-02-23",
+                "O00006(L0021): 2026-01-04 < 2026-07-12",
+                "O00008(L0029): 2025-04-06 < 2026-01-28",
+                "O00011(L0032): 2026-04-10 < 2026-07-13"
+              ]
+            }
+          }
+        },
+        "contract_end_date": {
+          "formats": [
+            {
+              "format": "YYYY-MM-DD",
+              "count": 56,
+              "pct": 82.35
+            },
+            {
+              "format": "DD-Mon-YYYY",
+              "count": 7,
+              "pct": 10.29
+            },
+            {
+              "format": "DD/MM/YYYY",
+              "count": 5,
+              "pct": 7.35
+            }
+          ],
+          "issues": {
+            "after_as_of": {
+              "count": 46,
+              "pct": 67.65,
+              "examples": [
+                "O00001:30/10/2027",
+                "O00002:2027-08-11",
+                "O00003:2027-04-05",
+                "O00004:2027-10-27",
+                "O00005:25-Dec-2026"
+              ]
+            },
+            "ambiguous_dd_mm_vs_mm_dd": {
+              "count": 2,
+              "pct": 2.94,
+              "examples": [
+                "O00010:03/01/2027",
+                "O00032:04/06/2027"
+              ]
+            },
+            "before_lead_created_date": {
+              "count": 6,
+              "pct": 8.82,
+              "examples": [
+                "O00019(L0058): 2026-07-06 < 2026-07-08",
+                "O00035(L0116): 30/01/2026 < 2026-03-27",
+                "O00041(L0130): 13-Apr-2026 < 2026-05-08",
+                "O00050(L0165): 2026-04-06 < 2026-07-05",
+                "O00056(L0187): 2026-04-13 < 2026-08-20"
+              ]
+            }
+          }
+        }
+      },
+      "amount": {
+        "currency_tokens": {
+          "$": 11
+        },
+        "issues": {
+          "has_comma": {
+            "count": 11,
+            "pct": 16.18,
+            "examples": [
+              "O00004:$24,000",
+              "O00005:$120,000",
+              "O00006:$60,000",
+              "O00010:$60,000",
+              "O00012:$5,000"
+            ]
+          },
+          "has_currency_symbol": {
+            "count": 11,
+            "pct": 16.18,
+            "examples": [
+              "O00004:$24,000",
+              "O00005:$120,000",
+              "O00006:$60,000",
+              "O00010:$60,000",
+              "O00012:$5,000"
+            ]
+          }
+        },
+        "iqr_summary": {
+          "q1": 12000.0,
+          "median": 24000.0,
+          "q3": 60000.0,
+          "iqr": 48000.0,
+          "low_fence": -60000.0,
+          "high_fence": 132000.0,
+          "outlier_count": 0,
+          "outlier_pct": 0.0,
+          "outlier_examples": []
+        }
+      },
+      "categorical": {},
+      "logical_inconsistencies": {
+        "order_without_contract_end_date": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "contract_end_before_order_date": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "note_order_status_column": "orders.csv has no status column in raw extract"
+      }
+    },
+    "tickets": {
+      "duplicates": {
+        "exact_duplicate_rows": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        },
+        "duplicate_primary_keys": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "orphans": {
+        "missing_lead_id_rows": {
+          "count": 1,
+          "pct": 1.22,
+          "distinct_orphan_lead_ids": 1,
+          "examples": [
+            "T00082:L7773"
+          ]
+        },
+        "linked_to_non_survivor_duplicate_lead": {
+          "count": 0,
+          "pct": 0.0,
+          "examples": []
+        }
+      },
+      "dates": {
+        "opened_date": {
+          "formats": [
+            {
+              "format": "YYYY-MM-DD",
+              "count": 74,
+              "pct": 90.24
+            },
+            {
+              "format": "DD/MM/YYYY",
+              "count": 5,
+              "pct": 6.1
+            },
+            {
+              "format": "DD-Mon-YYYY",
+              "count": 3,
+              "pct": 3.66
+            }
+          ],
+          "issues": {
+            "ambiguous_dd_mm_vs_mm_dd": {
+              "count": 3,
+              "pct": 3.66,
+              "examples": [
+                "T00037:12/09/2026",
+                "T00047:01/08/2026",
+                "T00068:02/08/2026"
+              ]
+            },
+            "before_lead_created_date": {
+              "count": 20,
+              "pct": 24.39,
+              "examples": [
+                "T00008(L0019): 2026-02-09 < 2026-02-23",
+                "T00009(L0021): 2026-05-21 < 2026-07-12",
+                "T00010(L0021): 2026-02-08 < 2026-07-12",
+                "T00014(L0032): 2026-06-14 < 2026-07-13",
+                "T00021(L0041): 09-Feb-2026 < 2026-07-06"
+              ]
+            }
+          }
+        }
+      },
+      "categorical": {
+        "status": {
+          "variants": [
+            {
+              "value": "Closed",
+              "raw": "Closed",
+              "count": 64,
+              "pct": 78.05
+            },
+            {
+              "value": "Open",
+              "raw": "Open",
+              "count": 8,
+              "pct": 9.76
+            },
+            {
+              "value": "Pending",
+              "raw": "Pending",
+              "count": 7,
+              "pct": 8.54
+            },
+            {
+              "value": "Escalated",
+              "raw": "Escalated",
+              "count": 3,
+              "pct": 3.66
+            }
+          ],
+          "case_inconsistent_with_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          },
+          "not_in_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          }
+        },
+        "severity": {
+          "variants": [
+            {
+              "value": "High",
+              "raw": "High",
+              "count": 35,
+              "pct": 42.68
+            },
+            {
+              "value": "Medium",
+              "raw": "Medium",
+              "count": 26,
+              "pct": 31.71
+            },
+            {
+              "value": "Low",
+              "raw": "Low",
+              "count": 21,
+              "pct": 25.61
+            }
+          ],
+          "case_inconsistent_with_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          },
+          "not_in_dictionary": {
+            "count": 0,
+            "pct": 0.0,
+            "examples": []
+          }
+        }
+      },
+      "logical_inconsistencies": {
+        "note_closed_date_column": "tickets.csv has no closed_date column in raw extract, so closed-without-closed_date, open-with-closed_date, and closed-before-opened cannot be evaluated directly."
+      }
+    }
+  },
+  "cross_file": {
+    "leads_with_zero_children_raw_lead_id": {
+      "zero_activities": {
+        "count": 33,
+        "pct": 12.74,
+        "examples": [
+          "L0002",
+          "L0004",
+          "L0011",
+          "L0014",
+          "L0024"
+        ]
+      },
+      "zero_opportunities": {
+        "count": 160,
+        "pct": 61.78,
+        "examples": [
+          "L0002",
+          "L0003",
+          "L0004",
+          "L0007",
+          "L0008"
+        ]
+      },
+      "zero_orders": {
+        "count": 197,
+        "pct": 76.06,
+        "examples": [
+          "L0002",
+          "L0003",
+          "L0004",
+          "L0007",
+          "L0008"
+        ]
+      },
+      "zero_tickets": {
+        "count": 209,
+        "pct": 80.69,
+        "examples": [
+          "L0002",
+          "L0003",
+          "L0004",
+          "L0006",
+          "L0007"
+        ]
+      }
+    },
+    "leads_with_zero_children_deduped_entities": {
+      "total_unique_entities": 249,
+      "zero_activities": {
+        "count": 32,
+        "pct": 12.85
+      },
+      "zero_opportunities": {
+        "count": 150,
+        "pct": 60.24
+      },
+      "zero_orders": {
+        "count": 187,
+        "pct": 75.1
+      },
+      "zero_tickets": {
+        "count": 199,
+        "pct": 79.92
+      }
+    },
+    "customers_with_no_lead_record": {
+      "orphan_order_rows": 2,
+      "distinct_customer_ids_missing_lead": 2,
+      "examples": [
+        "L7771",
+        "L7772"
+      ]
+    },
+    "contract_expiration_relative_to_as_of": {
+      "as_of": "2026-11-16",
+      "already_expired": {
+        "count": 22,
+        "pct": 32.35,
+        "examples": [
+          "O00008(L0029): 2026-04-06 (delta=-224d)",
+          "O00012(L0037): 2026-02-21 (delta=-268d)",
+          "O00014(L0039): 2026-07-27 (delta=-112d)",
+          "O00019(L0058): 2026-07-06 (delta=-133d)",
+          "O00023(L0065): 2026-08-12 (delta=-96d)"
+        ]
+      },
+      "ending_within_30_days": {
+        "count": 7,
+        "pct": 10.29,
+        "examples": [
+          "O00024(L0066): 2026-11-22 (delta=6d)",
+          "O00028(L0093): 2026-11-23 (delta=7d)",
+          "O00038(L0121): 2026-11-23 (delta=7d)",
+          "O00043(L0138): 2026-11-24 (delta=8d)",
+          "O00044(L0139): 2026-12-15 (delta=29d)"
+        ]
+      },
+      "ending_within_60_days_cumulative": {
+        "count": 12,
+        "pct": 17.65,
+        "examples": [
+          "O00005(L0019): 2026-12-25 (delta=39d)",
+          "O00006(L0021): 2027-01-04 (delta=49d)",
+          "O00010(L0031): 2027-01-03 (delta=48d)",
+          "O00024(L0066): 2026-11-22 (delta=6d)",
+          "O00028(L0093): 2026-11-23 (delta=7d)"
+        ]
+      },
+      "ending_within_90_days_cumulative": {
+        "count": 12,
+        "pct": 17.65,
+        "examples": [
+          "O00005(L0019): 2026-12-25 (delta=39d)",
+          "O00006(L0021): 2027-01-04 (delta=49d)",
+          "O00010(L0031): 2027-01-03 (delta=48d)",
+          "O00024(L0066): 2026-11-22 (delta=6d)",
+          "O00028(L0093): 2026-11-23 (delta=7d)"
+        ]
+      }
+    },
+    "open_high_sev_ticket_and_renewal_within_90d": {
+      "raw_lead_id_match_count": 3,
+      "raw_lead_ids": [
+        "L0123",
+        "L0139",
+        "L0175"
+      ],
+      "deduped_entity_match_count": 3,
+      "deduped_entity_survivor_ids": [
+        "L0123",
+        "L0139",
+        "L0175"
+      ]
+    },
+    "activity_type_frequencies": [
+      {
+        "activity_type": "web_visit",
+        "count": 364,
+        "pct": 37.8,
+        "distinct_raw_leads": 181
+      },
+      {
+        "activity_type": "email_open",
+        "count": 201,
+        "pct": 20.87,
+        "distinct_raw_leads": 109
+      },
+      {
+        "activity_type": "form_submit",
+        "count": 132,
+        "pct": 13.71,
+        "distinct_raw_leads": 80
+      },
+      {
+        "activity_type": "call",
+        "count": 114,
+        "pct": 11.84,
+        "distinct_raw_leads": 79
+      },
+      {
+        "activity_type": "meeting",
+        "count": 97,
+        "pct": 10.07,
+        "distinct_raw_leads": 89
+      },
+      {
+        "activity_type": "demo_request",
+        "count": 55,
+        "pct": 5.71,
+        "distinct_raw_leads": 53
+      }
+    ],
+    "status_alignment_checks": {
+      "closed_won_opp_leads_without_order": [],
+      "closed_won_opp_leads_without_order_count": 0,
+      "order_leads_without_closed_won_opp_count": 0,
+      "order_leads_without_closed_won_opp_examples": [],
+      "converted_status_leads_without_order_count": 2,
+      "converted_status_leads_without_order_examples": [
+        "L9003",
+        "L9006"
+      ],
+      "order_leads_not_marked_converted_count": 0,
+      "order_leads_not_marked_converted_examples": []
+    }
+  }
+}
