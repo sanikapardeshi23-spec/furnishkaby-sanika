@@ -1,0 +1,8 @@
+lead_id,name,company,email,phone,stage,priority,score,reason,secondary_flags,rules_version,as_of_date
+L0139,Emma Singh,Apex Foods 36,emma.singh@apex-foods-36.example.com,+17855553148,Customer_Service_Risk,P1,27,"Open High-severity ticket T00053 (Escalated, 5 days old) outranks renewal due in 29 days.","[""RENEWAL_WINDOW_30D""]",v1.0,2026-11-16
+L0037,Kabir Roy,Pioneer Logistics 58,kabir.roy@pioneer-logistics-58.example.com,,Customer_Service_Risk,P1,26,"Open High-severity ticket T00017 (Open, 7 days old) outranks lapsed contract (268d expired).",[],v1.0,2026-11-16
+L0175,Nina Mehta,Summit Labs 79,nina.mehta@summit-labs-79.example.com,,Customer_Service_Risk,P1,24,"Open High-severity ticket T00065 (Open, 10 days old) outranks renewal due in 12 days.","[""RENEWAL_WINDOW_30D""]",v1.0,2026-11-16
+L9006,Rohan Brown,Cedar Studio 72,rohan.brown@cedar-studio-72.example.com,,Customer_Service_Risk,P1,24,"Open High-severity ticket T00049 (Escalated, 7 days old) outranks lapsed contract (70d expired).",[],v1.0,2026-11-16
+L0118,Isha Kapoor,Pioneer Finance 91,isha.kapoor@pioneer-finance-91.example.com,,Customer_Service_Risk,P1,22,"Open High-severity ticket T00042 (Open, 5 days old) outranks standard customer outreach.",[],v1.0,2026-11-16
+L0123,Dev Patel,North Finance 65,dev.patel@north-finance-65.example.com,+919848901209,Customer_Service_Risk,P1,12,"Open High-severity ticket T00044 (Open, 2 days old) outranks renewal due in 35 days.","[""RENEWAL_WINDOW_90D""]",v1.0,2026-11-16
+L0228,Hana Khan,Apex Health 48,hana.khan@apex-health-48.example.com,,Customer_Service_Risk,P1,8,"Open High-severity ticket T00079 (Escalated, 5 days old) outranks lapsed contract (105d expired).",[],v1.0,2026-11-16
