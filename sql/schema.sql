@@ -248,7 +248,7 @@ CREATE TABLE IF NOT EXISTS run_health (
     value           DOUBLE NOT NULL,
     previous_value  DOUBLE,
     drift_pct       DOUBLE,
-    flag            VARCHAR NOT NULL, -- 'OK', 'BASELINE', or 'WARN'
+    flag            VARCHAR NOT NULL, -- 'OK', 'NO_BASELINE', or 'WARN'
     PRIMARY KEY (as_of_date, metric)
 );
 

@@ -36,7 +36,7 @@ All identifiers, tables, and thresholds match [config/rules.yaml](../config/rule
 ### (b) Rule-Change Impact Simulator — **MUST**
 - **Purpose:** Quantify how a proposed config change (demo: `sql_threshold` `60 → 70` in `v1.1`) shifts leads across stages and teams **without overwriting** `v1.0` results.
 - **Inputs:** Clean feature table for `as_of_date`, baseline rules (`v1.0`), candidate rules (`v1.1`).
-- **Outputs:** Rows appended to `rule_change_impact (from_version, to_version, lead_id, old_stage, new_stage, old_team, new_team)` + transition count summary (`SQL -> MQL: 10`, etc.).
+- **Outputs:** Rows appended to `rule_change_impact (from_version, to_version, lead_id, old_stage, new_stage, old_team, new_team)` + transition count summary (`SQL -> MQL: 9`).
 - **Algorithm:** Run the pure deterministic classifier twice in memory (`v1.0` and `v1.1`) against the same clean feature snapshot; emit diff rows wherever `(old_stage, old_team) != (new_stage, new_team)`. Store both `v1.0` and `v1.1` or keep `v1.0` untouched in `lead_lifecycle` keyed by `(as_of_date, rules_version)`.
 - **Edge cases:** Zero-diff rule change writes 0 rows cleanly; re-running simulation deletes existing `(from_version, to_version)` rows before insert for idempotency.
 - **Tests needed:** `60 → 70` moves only leads with `score` in `60..69` and non-`Qualified` status (`SQL -> MQL`), leaving `v1.0` `lead_lifecycle` rows unchanged.
@@ -76,7 +76,7 @@ All identifiers, tables, and thresholds match [config/rules.yaml](../config/rule
 - **Purpose:** Catch silent upstream schema/volume regressions before bad queues go to Sales.
 - **Inputs:** Current run metrics (`clean_lead_count`, `reject_rate_pct`, per-stage share `%`) and latest prior `as_of_date` metrics in `run_health`.
 - **Algorithm:** Compute `drift_pct = current - previous` (percentage-point diff for shares, relative `%` diff for counts). Flag `WARN` if `reject_rate_pct > 10%`, `|stage_mix_drift| > 15pp`, or `|row_count_drift| > 25%`.
-- **Edge cases:** On the very first run (`previous_value IS NULL`), set `drift_pct = NULL` and `flag = 'BASELINE'` (still checks absolute `reject_rate_pct > 10%`).
+- **Edge cases:** On the very first run (`previous_value IS NULL`), set `drift_pct = NULL` and `flag = 'NO_BASELINE'` (still checks absolute `reject_rate_pct > 10%`).
 - **Tests needed:** First-run baseline test + synthetic 30% volume drop / 20% reject rate triggering `WARN`.
 
 ### (g) Stage Movement Snapshots — **IF TIME**

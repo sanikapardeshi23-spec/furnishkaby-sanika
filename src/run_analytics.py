@@ -70,7 +70,7 @@ def run_analytics(db_path: Path, sql_path: Path, out_path: Path) -> list[dict[st
     md_lines = [
         "# Part C Analytics Results",
         "",
-        f"Generated from `{db_path.name}` running `{sql_path.as_posix()}`.",
+        f"Generated from `{db_path.name}` running `{sql_path.parent.name}/{sql_path.name}`.",
         "",
     ]
     try:
