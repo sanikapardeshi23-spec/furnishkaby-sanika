@@ -19,6 +19,7 @@ from src.load import load_warehouse, write_queues_and_rejects
 from src.logging_utils import RunTracker, get_logger
 from src.rules import classify_all
 from src.score import score_all_leads
+from src.trust import score_trust_all
 
 RAW_FILENAMES = (
     "leads.csv",
@@ -74,6 +75,7 @@ def run_pipeline(
         columns=["source_file", "source_row_id", "pk_id", "reason_code", "reason_text", "raw_record", "as_of_date"]
     )
 
+    final_frames["leads"] = score_trust_all(final_frames, lead_id_map, rejects_df, rules)
     scores_df = score_all_leads(final_frames["leads"], final_frames["activities"], rules, as_of, tracker=tracker)
     lifecycle_df, trace_df = classify_all(final_frames, scores_df, rules, as_of, tracker=tracker)
 
