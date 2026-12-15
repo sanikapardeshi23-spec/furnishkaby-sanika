@@ -13,6 +13,7 @@
 - **Config-driven rules (`config/rules.yaml`) vs hardcoded Python `if/else`:** Isolating thresholds, weights, canonical maps, and precedence order in YAML enables non-destructive `v1.0` → `v1.1` impact simulation (`rule_change_impact`).
 - **DuckDB local file warehouse vs SQLite:** DuckDB supports analytical window functions (`ARG_MAX`, `LAG`, `STRING_AGG`) cleanly for Part C and stage transitions while remaining zero-config and serverless.
 - **Fix-and-flag vs strict quarantine:** Keeps leads with missing `phone` (`31.66%`) or `company_size` (`6.95%`) routable via email while quantifying record reliability via `trust_score (0–100)`.
+- **Lead score cap at `100` (`max_lead_score = 100`) and queue ranking:** On `2026-11-16`, the score distribution across `240` clean leads is `0` (`28`), `1–19` (`93`), `20–59` (`41`), `60–69` (`9`), `70–99` (`35`), and `100` (`34` leads: `11` SQL Inside Sales, `10` Opportunity Enterprise, `7` Opportunity Inside, `6` SQL Enterprise). Capping `lead_score` at `100` prevents hyper-active leads from unboundedly dominating `priority_score`; once capped (`0.20 * 100 = 20.0` pts), queue ranking still differentiates those `34` leads cleanly via priority tier (`0.40 * urgency`), deal/company value (`0.30 * value`), `trust_score` (`0.10 * trust`), and deterministic `lead_id ASC` tie-breaking (e.g., the `6` capped Enterprise SQL leads spread from `priority_score = 98.5` down to `71.5`).
 
 ## 3. Production Operations (Part D)
 
