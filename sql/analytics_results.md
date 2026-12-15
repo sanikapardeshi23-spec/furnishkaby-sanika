@@ -43,17 +43,17 @@ Generated from `crm.duckdb` running `sql/analytics.sql`.
 
 | team | priority | lead_count | avg_priority_score |
 | --- | --- | --- | --- |
-| Account Management | P3 | 16 | 0.0 |
-| Customer Success (Onboarding) | P2 | 15 | 0.0 |
-| Enterprise Sales | P1 | 37 | 0.0 |
-| Inside Sales | P2 | 43 | 0.0 |
-| Marketing Nurture | P4 | 70 | 0.0 |
-| Reactivation | P3 | 10 | 0.0 |
-| Renewals | P1 | 5 | 0.0 |
-| Renewals | P2 | 4 | 0.0 |
-| Service | P1 | 7 | 0.0 |
-| Suppression / Archive | P4 | 18 | 0.0 |
-| Win-back | P2 | 15 | 0.0 |
+| Account Management | P3 | 16 | 41.52 |
+| Customer Success (Onboarding) | P2 | 15 | 54.83 |
+| Enterprise Sales | P1 | 37 | 75.86 |
+| Inside Sales | P2 | 43 | 56.45 |
+| Marketing Nurture | P4 | 70 | 22.19 |
+| Reactivation | P3 | 10 | 30.9 |
+| Renewals | P1 | 5 | 56.26 |
+| Renewals | P2 | 4 | 57.13 |
+| Service | P1 | 7 | 62.3 |
+| Suppression / Archive | P4 | 18 | 19.77 |
+| Win-back | P2 | 15 | 49.18 |
 
 ## Q3: How much customer lifetime value is in the renewal window?
 

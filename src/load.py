@@ -15,6 +15,7 @@ from src.logging_utils import RunTracker
 PRIORITY_RANK = {"P1": 1, "P2": 2, "P3": 3, "P4": 4}
 
 QUEUE_COLUMNS = [
+    "queue_rank",
     "lead_id",
     "name",
     "company",
@@ -22,7 +23,9 @@ QUEUE_COLUMNS = [
     "phone",
     "stage",
     "priority",
+    "priority_score",
     "score",
+    "trust_score",
     "reason",
     "secondary_flags",
     "rules_version",
@@ -159,12 +162,11 @@ def write_queues_and_rejects(
         fpath = queues_dir / fname
         team_df = merged[merged["team"] == team].copy() if not merged.empty else pd.DataFrame(columns=QUEUE_COLUMNS)
         if not team_df.empty:
-            team_df["_pr"] = team_df["priority"].map(PRIORITY_RANK)
             team_df = team_df.sort_values(
-                ["_pr", "score", "lead_id"],
-                ascending=[True, False, True],
+                ["queue_rank", "lead_id"],
+                ascending=[True, True],
                 kind="mergesort",
-            ).drop(columns=["_pr"])
+            )
         team_df = team_df[QUEUE_COLUMNS]
         team_df.to_csv(fpath, index=False, lineterminator="\n", encoding="utf-8")
         written[team] = fpath
@@ -185,3 +187,4 @@ def write_queues_and_rejects(
     rej_out.to_csv(rejects_path, index=False, lineterminator="\n", encoding="utf-8")
     written["_rejects"] = rejects_path
     return written
+

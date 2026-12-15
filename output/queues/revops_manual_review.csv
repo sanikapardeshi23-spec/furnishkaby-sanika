@@ -1,1 +1,1 @@
-lead_id,name,company,email,phone,stage,priority,score,reason,secondary_flags,rules_version,as_of_date
+queue_rank,lead_id,name,company,email,phone,stage,priority,priority_score,score,trust_score,reason,secondary_flags,rules_version,as_of_date

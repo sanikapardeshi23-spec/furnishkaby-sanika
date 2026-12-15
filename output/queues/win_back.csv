@@ -1,16 +1,16 @@
-lead_id,name,company,email,phone,stage,priority,score,reason,secondary_flags,rules_version,as_of_date
-L0073,Nina Roy,Summit Finance 49,nina.roy@summit-finance-49.example.com,+15735552865,Customer_Lapsed,P2,75,"Contract O00025 expired on 2026-03-15 (246 days ago); prior CLV $5,000.",[],v1.0,2026-11-16
-L0203,Noah Brown,Bright Foods 38,noah.brown@bright-foods-38.example.com,,Customer_Lapsed,P2,46,"Contract O00059 expired on 2026-06-25 (144 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
-L0144,Aarav Silva,Apex Retail 53,aarav.silva@apex-retail-53.example.com,+16045555094,Customer_Lapsed,P2,34,"Contract O00045 expired on 2026-09-27 (50 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
-L0200,Noah Das,Apex Labs 1,noah.das@apex-labs-1.example.com,,Customer_Lapsed,P2,29,"Contract O00058 expired on 2026-05-17 (183 days ago); prior CLV $60,000.",[],v1.0,2026-11-16
-L0187,Dev Mehta,Orbit Foods 9,dev.mehta@orbit-foods-9.example.com,,Customer_Lapsed,P2,25,"Contract O00056 expired on 2026-04-13 (217 days ago); prior CLV $5,000.","[""OPEN_NON_HIGH_TICKET""]",v1.0,2026-11-16
-L0116,Kabir Müller,Pioneer Mobility 77,kabir.muller@pioneer-mobility-77.example.com,+919898203489,Customer_Lapsed,P2,23,"Contract O00035 expired on 2026-01-30 (290 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
-L0029,Priya Costa,North Labs 6,priya.costa@north-labs-6.example.com,+919850851122,Customer_Lapsed,P2,20,"Contract O00008 expired on 2026-04-06 (224 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
-L0130,Zara Patel,Bright Mobility 76,zara.patel@bright-mobility-76.example.com,+919828082355,Customer_Lapsed,P2,17,"Contract O00041 expired on 2026-04-13 (217 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
-L0165,Arjun Fox,Bright Foods 71,arjun.fox@bright-foods-71.example.com,,Customer_Lapsed,P2,16,"Contract O00050 expired on 2026-04-06 (224 days ago); prior CLV $5,000.",[],v1.0,2026-11-16
-L0196,Maya Kapoor,Apex Logistics 15,maya.kapoor@apex-logistics-15.example.com,,Customer_Lapsed,P2,8,"Contract O00057 expired on 2026-08-28 (80 days ago); prior CLV $12,000.","[""OPEN_NON_HIGH_TICKET""]",v1.0,2026-11-16
-L0129,Arjun Rossi,Cedar Retail 67,arjun.rossi@cedar-retail-67.example.com,,Customer_Lapsed,P2,6,"Contract O00040 expired on 2026-09-28 (49 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
-L0039,Priya Das,Summit Studio 31,priya.das@summit-studio-31.example.com,,Customer_Lapsed,P2,4,"Contract O00014 expired on 2026-07-27 (112 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
-L0100,Lucas Smith,Pioneer Foods 24,lucas.smith@pioneer-foods-24.example.com,,Customer_Lapsed,P2,4,"Contract O00029 expired on 2026-10-06 (41 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
-L0065,Noah Brown,Apex Retail 49,noah.brown@apex-retail-49.example.com,,Customer_Lapsed,P2,2,"Contract O00023 expired on 2026-08-12 (96 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
-L0111,Hana Brown,Nova Studio 26,hana.brown@nova-studio-26.example.com,+919864996550,Customer_Lapsed,P2,2,"Contract O00034 expired on 2026-09-22 (55 days ago); prior CLV $5,000.",[],v1.0,2026-11-16
+queue_rank,lead_id,name,company,email,phone,stage,priority,priority_score,score,trust_score,reason,secondary_flags,rules_version,as_of_date
+1,L0029,Priya Costa,North Labs 6,priya.costa@north-labs-6.example.com,+919850851122,Customer_Lapsed,P2,70.5,20,85,"Contract O00008 expired on 2026-04-06 (224 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
+2,L0130,Zara Patel,Bright Mobility 76,zara.patel@bright-mobility-76.example.com,+919828082355,Customer_Lapsed,P2,69.4,17,80,"Contract O00041 expired on 2026-04-13 (217 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
+3,L0100,Lucas Smith,Pioneer Foods 24,lucas.smith@pioneer-foods-24.example.com,,Customer_Lapsed,P2,65.8,4,70,"Contract O00029 expired on 2026-10-06 (41 days ago); prior CLV $120,000.",[],v1.0,2026-11-16
+4,L0200,Noah Das,Apex Labs 1,noah.das@apex-labs-1.example.com,,Customer_Lapsed,P2,54.8,29,60,"Contract O00058 expired on 2026-05-17 (183 days ago); prior CLV $60,000.",[],v1.0,2026-11-16
+5,L0073,Nina Roy,Summit Finance 49,nina.roy@summit-finance-49.example.com,+15735552865,Customer_Lapsed,P2,52.25,75,80,"Contract O00025 expired on 2026-03-15 (246 days ago); prior CLV $5,000.",[],v1.0,2026-11-16
+6,L0144,Aarav Silva,Apex Retail 53,aarav.silva@apex-retail-53.example.com,+16045555094,Customer_Lapsed,P2,49.3,34,85,"Contract O00045 expired on 2026-09-27 (50 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
+7,L0203,Noah Brown,Bright Foods 38,noah.brown@bright-foods-38.example.com,,Customer_Lapsed,P2,48.2,46,80,"Contract O00059 expired on 2026-06-25 (144 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
+8,L0116,Kabir Müller,Pioneer Mobility 77,kabir.muller@pioneer-mobility-77.example.com,+919898203489,Customer_Lapsed,P2,47.1,23,85,"Contract O00035 expired on 2026-01-30 (290 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
+9,L0065,Noah Brown,Apex Retail 49,noah.brown@apex-retail-49.example.com,,Customer_Lapsed,P2,41.9,2,75,"Contract O00023 expired on 2026-08-12 (96 days ago); prior CLV $24,000.",[],v1.0,2026-11-16
+10,L0187,Dev Mehta,Orbit Foods 9,dev.mehta@orbit-foods-9.example.com,,Customer_Lapsed,P2,41.25,25,70,"Contract O00056 expired on 2026-04-13 (217 days ago); prior CLV $5,000.","[""OPEN_NON_HIGH_TICKET""]",v1.0,2026-11-16
+11,L0129,Arjun Rossi,Cedar Retail 67,arjun.rossi@cedar-retail-67.example.com,,Customer_Lapsed,P2,40.2,6,80,"Contract O00040 expired on 2026-09-28 (49 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
+12,L0196,Maya Kapoor,Apex Logistics 15,maya.kapoor@apex-logistics-15.example.com,,Customer_Lapsed,P2,40.1,8,75,"Contract O00057 expired on 2026-08-28 (80 days ago); prior CLV $12,000.","[""OPEN_NON_HIGH_TICKET""]",v1.0,2026-11-16
+13,L0165,Arjun Fox,Bright Foods 71,arjun.fox@bright-foods-71.example.com,,Customer_Lapsed,P2,39.95,16,75,"Contract O00050 expired on 2026-04-06 (224 days ago); prior CLV $5,000.",[],v1.0,2026-11-16
+14,L0039,Priya Das,Summit Studio 31,priya.das@summit-studio-31.example.com,,Customer_Lapsed,P2,39.3,4,75,"Contract O00014 expired on 2026-07-27 (112 days ago); prior CLV $12,000.",[],v1.0,2026-11-16
+15,L0111,Hana Brown,Nova Studio 26,hana.brown@nova-studio-26.example.com,+919864996550,Customer_Lapsed,P2,37.65,2,80,"Contract O00034 expired on 2026-09-22 (55 days ago); prior CLV $5,000.",[],v1.0,2026-11-16

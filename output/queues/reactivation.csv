@@ -1,11 +1,11 @@
-lead_id,name,company,email,phone,stage,priority,score,reason,secondary_flags,rules_version,as_of_date
-L0007,Nina Fox,North Works 54,nina.fox@north-works-54.example.com,,Dormant,P3,3,"Dormant: last activity 257d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
-L0054,Emma Kapoor,Zen Works 95,emma.kapoor@zen-works-95.example.com,,Dormant,P3,3,"Dormant: last activity 265d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
-L0077,Omar Das,Zen Logistics 46,omar.das@zen-logistics-46.example.com,,Dormant,P3,3,"Dormant: last activity 215d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
-L0115,Sofia Walker,Blue Health 52,sofia.walker@blue-health-52.example.com,+919814809280,Dormant,P3,2,"Dormant: last activity 363d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
-L0164,Olivia Khan,Cedar Foods 42,olivia.khan@cedar-foods-42.example.com,+13835558433,Dormant,P3,2,"Dormant: last activity 193d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
-L0194,Zara Roy,Bright Mobility 1,zara.roy@bright-mobility-1.example.com,+919815935671,Dormant,P3,2,"Dormant: last activity 136d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
-L0237,Emma Sharma,Summit Works 44,emma.sharma@summit-works-44.example.com,,Dormant,P3,2,"Dormant: last activity 345d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
-L0128,Ethan Kapoor,Apex Foods 61,ethan.kapoor@apex-foods-61.example.com,+919816232730,Dormant,P3,1,"Dormant: last activity 323d ago (> 90d), score 1/100.",[],v1.0,2026-11-16
-L0171,Maya Kapoor,Nova Mobility 93,maya.kapoor@nova-mobility-93.example.com,+17485551306,Dormant,P3,1,"Dormant: last activity 322d ago (> 90d), score 1/100.",[],v1.0,2026-11-16
-L0202,Emma Costa,Bright Mobility 77,emma.costa@bright-mobility-77.example.com,,Dormant,P3,1,"Dormant: last activity 269d ago (> 90d), score 1/100.",[],v1.0,2026-11-16
+queue_rank,lead_id,name,company,email,phone,stage,priority,priority_score,score,trust_score,reason,secondary_flags,rules_version,as_of_date
+1,L0007,Nina Fox,North Works 54,nina.fox@north-works-54.example.com,,Dormant,P3,55.1,3,85,"Dormant: last activity 257d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
+2,L0128,Ethan Kapoor,Apex Foods 61,ethan.kapoor@apex-foods-61.example.com,+919816232730,Dormant,P3,32.7,1,100,"Dormant: last activity 323d ago (> 90d), score 1/100.",[],v1.0,2026-11-16
+3,L0164,Olivia Khan,Cedar Foods 42,olivia.khan@cedar-foods-42.example.com,+13835558433,Dormant,P3,32.4,2,95,"Dormant: last activity 193d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
+4,L0194,Zara Roy,Bright Mobility 1,zara.roy@bright-mobility-1.example.com,+919815935671,Dormant,P3,29.9,2,95,"Dormant: last activity 136d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
+5,L0115,Sofia Walker,Blue Health 52,sofia.walker@blue-health-52.example.com,+919814809280,Dormant,P3,28.9,2,85,"Dormant: last activity 363d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
+6,L0171,Maya Kapoor,Nova Mobility 93,maya.kapoor@nova-mobility-93.example.com,+17485551306,Dormant,P3,27.2,1,85,"Dormant: last activity 322d ago (> 90d), score 1/100.",[],v1.0,2026-11-16
+7,L0237,Emma Sharma,Summit Works 44,emma.sharma@summit-works-44.example.com,,Dormant,P3,26.4,2,85,"Dormant: last activity 345d ago (> 90d), score 2/100.",[],v1.0,2026-11-16
+8,L0054,Emma Kapoor,Zen Works 95,emma.kapoor@zen-works-95.example.com,,Dormant,P3,25.72,3,90,"Dormant: last activity 265d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
+9,L0077,Omar Das,Zen Logistics 46,omar.das@zen-logistics-46.example.com,,Dormant,P3,25.72,3,90,"Dormant: last activity 215d ago (> 90d), score 3/100.",[],v1.0,2026-11-16
+10,L0202,Emma Costa,Bright Mobility 77,emma.costa@bright-mobility-77.example.com,,Dormant,P3,24.95,1,85,"Dormant: last activity 269d ago (> 90d), score 1/100.",[],v1.0,2026-11-16

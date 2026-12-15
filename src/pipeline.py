@@ -17,6 +17,7 @@ from src.dedupe import dedupe_and_repoint_all
 from src.extract import extract_all, load_staging
 from src.load import load_warehouse, write_queues_and_rejects
 from src.logging_utils import RunTracker, get_logger
+from src.ranking import rank_queues
 from src.rules import classify_all
 from src.score import score_all_leads
 from src.trust import score_trust_all
@@ -78,6 +79,7 @@ def run_pipeline(
     final_frames["leads"] = score_trust_all(final_frames, lead_id_map, rejects_df, rules)
     scores_df = score_all_leads(final_frames["leads"], final_frames["activities"], rules, as_of, tracker=tracker)
     lifecycle_df, trace_df = classify_all(final_frames, scores_df, rules, as_of, tracker=tracker)
+    lifecycle_df = rank_queues(lifecycle_df, final_frames, trace_df, rules, as_of)
 
     con = get_connection(db_path)
     try:

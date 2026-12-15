@@ -1,38 +1,38 @@
-lead_id,name,company,email,phone,stage,priority,score,reason,secondary_flags,rules_version,as_of_date
-L0018,Dev Costa,Nova Mobility 80,dev.costa@nova-mobility-80.example.com,+19575552625,Opportunity,P1,100,"Opportunity P00006 in Negotiation ($65,000, company_size=12); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0040,Kabir Singh,Blue Foods 7,kabir.singh@blue-foods-7.example.com,,Opportunity,P1,100,"Opportunity P00021 in Negotiation ($65,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0063,Olivia Roy,Bright Foods 72,olivia.roy@bright-foods-72.example.com,,Opportunity,P1,100,"Opportunity P00029 in Qualification ($30,000, company_size=650); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0078,Isha Das,Zen Works 71,isha.das@zen-works-71.example.com,,SQL,P1,100,SQL via score 100 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0083,Sofia Roy,Cedar Finance 55,sofia.roy@cedar-finance-55.example.com,+919828767690,Opportunity,P1,100,"Opportunity P00036 in Qualification ($15,000, company_size=250); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0094,Zara Sharma,Nova Logistics 61,zara.sharma@nova-logistics-61.example.com,+19855554813,SQL,P1,100,SQL via score 100 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0104,Dev Sharma,Bright Retail 26,dev.sharma@bright-retail-26.example.com,+919843486016,Opportunity,P1,100,"Opportunity P00046 in Qualification ($90,000, company_size=12); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0147,Sofia Rossi,Orbit Systems 26,sofia.rossi@orbit-systems-26.example.com,+919816991067,Opportunity,P1,100,"Opportunity P00065 in Proposal ($8,000, company_size=250); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0153,Omar Walker,Bright Works 89,omar.walker@bright-works-89.example.com,+919822799546,SQL,P1,100,SQL via score 100 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0178,Dev Iyer,Cedar Finance 12,dev.iyer@cedar-finance-12.example.com,,SQL,P1,100,SQL via score 100 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0180,Dev Singh,Blue Logistics 73,dev.singh@blue-logistics-73.example.com,+919859469782,SQL,P1,100,SQL via score 100 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0185,Liam Rossi,Blue Foods 50,liam.rossi@blue-foods-50.example.com,+14645555336,SQL,P1,100,SQL via score 100 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0197,Liam Brown,Orbit Health 11,liam.brown@orbit-health-11.example.com,+919833999716,Opportunity,P1,100,"Opportunity P00081 in Negotiation ($90,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0217,Aarav Mehta,Nova Works 63,aarav.mehta@nova-works-63.example.com,+16325551606,Opportunity,P1,100,"Opportunity P00089 in Qualification ($48,000, company_size=1200); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0223,Hana Das,Summit Finance 75,hana.das@summit-finance-75.example.com,+12105558682,Opportunity,P1,100,"Opportunity P00092 in Proposal ($48,000, company_size=650); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0233,Rohan Patel,Apex Logistics 14,rohan.patel@apex-logistics-14.example.com,+919865792417,Opportunity,P1,100,"Opportunity P00096 in Negotiation ($30,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0109,Maya Iyer,Nova Works 94,maya.iyer@nova-works-94.example.com,,SQL,P1,99,SQL via score 99 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0142,Nina Silva,Blue Logistics 99,nina.silva@blue-logistics-99.example.com,+919880327779,Opportunity,P1,90,"Opportunity P00063 in Negotiation ($30,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0226,Isha Kapoor,Nova Mobility 85,isha.kapoor@nova-mobility-85.example.com,+17975551067,Opportunity,P1,86,"Opportunity P00094 in Negotiation ($30,000, company_size=3000); routed to Enterprise Sales.",[],v1.0,2026-11-16
-L0048,Zara Garcia,Summit Labs 31,zara.garcia@summit-labs-31.example.com,,SQL,P1,85,SQL via score 85 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0195,Liam Sharma,Orbit Systems 21,liam.sharma@orbit-systems-21.example.com,,SQL,P1,84,SQL via score 84 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L9009,Dev Roy,Nova Foods 46,dev.roy@nova-foods-46.example.com,,SQL,P1,84,SQL via score 84 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L9008,Ethan Müller,Zen Labs 41,ethan.muller@zen-labs-41.example.com,,SQL,P1,83,SQL via score 83 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0186,Omar Lee,Zen Logistics 66,omar.lee@zen-logistics-66.example.com,+919874174787,SQL,P1,80,SQL via score 80 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0079,Dev Singh,Zen Foods 22,dev.singh@zen-foods-22.example.com,+919828687800,SQL,P1,79,SQL via score 79 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0082,Zara Kapoor,Orbit Logistics 2,zara.kapoor@orbit-logistics-2.example.com,,SQL,P1,76,SQL via score 76 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0096,Rohan Roy,North Finance 39,rohan.roy@north-finance-39.example.com,,SQL,P1,73,SQL via score 73 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0150,Sofia Patel,Zen Foods 85,sofia.patel@zen-foods-85.example.com,+919880574548,SQL,P1,71,SQL via score 71 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0035,Liam Müller,Zen Foods 74,liam.muller@zen-foods-74.example.com,+919895918360,SQL,P1,70,SQL via score 70 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0085,Emma Costa,Cedar Health 82,emma.costa@cedar-health-82.example.com,,SQL,P1,70,SQL via score 70 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0131,Emma Khan,Zen Health 23,emma.khan@zen-health-23.example.com,+919892510102,SQL,P1,70,SQL via score 70 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0157,Omar Brown,Pioneer Retail 27,omar.brown@pioneer-retail-27.example.com,,SQL,P1,70,SQL via score 70 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0026,Dev Iyer,Nova Logistics 85,dev.iyer@nova-logistics-85.example.com,,SQL,P1,66,SQL via score 66 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0044,Maya Müller,Nova Health 48,maya.muller@nova-health-48.example.com,,SQL,P1,64,SQL via score 64 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0074,Hana Smith,North Retail 85,hana.smith@north-retail-85.example.com,,SQL,P1,63,SQL via score 63 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0053,Arjun Silva,Orbit Mobility 39,arjun.silva@orbit-mobility-39.example.com,+919812232974,SQL,P1,62,SQL via score 62 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
-L0076,Rohan Fox,Cedar Mobility 15,rohan.fox@cedar-mobility-15.example.com,,SQL,P1,62,SQL via score 62 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+queue_rank,lead_id,name,company,email,phone,stage,priority,priority_score,score,trust_score,reason,secondary_flags,rules_version,as_of_date
+1,L0153,Omar Walker,Bright Works 89,omar.walker@bright-works-89.example.com,+919822799546,SQL,P1,98.5,100,85,SQL via score 100 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
+2,L0178,Dev Iyer,Cedar Finance 12,dev.iyer@cedar-finance-12.example.com,,SQL,P1,98.0,100,80,SQL via score 100 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
+3,L0079,Dev Singh,Zen Foods 22,dev.singh@zen-foods-22.example.com,+919828687800,SQL,P1,95.8,79,100,SQL via score 79 >= 60 (company_size=3000); routed to Enterprise Sales.,[],v1.0,2026-11-16
+4,L0104,Dev Sharma,Bright Retail 26,dev.sharma@bright-retail-26.example.com,+919843486016,Opportunity,P1,91.0,100,85,"Opportunity P00046 in Qualification ($90,000, company_size=12); routed to Enterprise Sales.",[],v1.0,2026-11-16
+5,L0197,Liam Brown,Orbit Health 11,liam.brown@orbit-health-11.example.com,+919833999716,Opportunity,P1,91.0,100,85,"Opportunity P00081 in Negotiation ($90,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
+6,L0018,Dev Costa,Nova Mobility 80,dev.costa@nova-mobility-80.example.com,+19575552625,Opportunity,P1,85.75,100,95,"Opportunity P00006 in Negotiation ($65,000, company_size=12); routed to Enterprise Sales.",[],v1.0,2026-11-16
+7,L0040,Kabir Singh,Blue Foods 7,kabir.singh@blue-foods-7.example.com,,Opportunity,P1,84.75,100,85,"Opportunity P00021 in Negotiation ($65,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
+8,L0217,Aarav Mehta,Nova Works 63,aarav.mehta@nova-works-63.example.com,+16325551606,Opportunity,P1,82.0,100,100,"Opportunity P00089 in Qualification ($48,000, company_size=1200); routed to Enterprise Sales.",[],v1.0,2026-11-16
+9,L0223,Hana Das,Summit Finance 75,hana.das@summit-finance-75.example.com,+12105558682,Opportunity,P1,81.0,100,90,"Opportunity P00092 in Proposal ($48,000, company_size=650); routed to Enterprise Sales.",[],v1.0,2026-11-16
+10,L0078,Isha Das,Zen Works 71,isha.das@zen-works-71.example.com,,SQL,P1,80.5,100,85,SQL via score 100 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
+11,L0094,Zara Sharma,Nova Logistics 61,zara.sharma@nova-logistics-61.example.com,+19855554813,SQL,P1,80.5,100,85,SQL via score 100 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
+12,L0109,Maya Iyer,Nova Works 94,maya.iyer@nova-works-94.example.com,,SQL,P1,80.3,99,85,SQL via score 99 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
+13,L0233,Rohan Patel,Apex Logistics 14,rohan.patel@apex-logistics-14.example.com,+919865792417,Opportunity,P1,77.0,100,95,"Opportunity P00096 in Negotiation ($30,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
+14,L0180,Dev Singh,Blue Logistics 73,dev.singh@blue-logistics-73.example.com,+919859469782,SQL,P1,76.5,100,100,SQL via score 100 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+15,L0063,Olivia Roy,Bright Foods 72,olivia.roy@bright-foods-72.example.com,,Opportunity,P1,76.0,100,85,"Opportunity P00029 in Qualification ($30,000, company_size=650); routed to Enterprise Sales.",[],v1.0,2026-11-16
+16,L0142,Nina Silva,Blue Logistics 99,nina.silva@blue-logistics-99.example.com,+919880327779,Opportunity,P1,75.0,90,95,"Opportunity P00063 in Negotiation ($30,000, company_size=400); routed to Enterprise Sales.",[],v1.0,2026-11-16
+17,L0157,Omar Brown,Pioneer Retail 27,omar.brown@pioneer-retail-27.example.com,,SQL,P1,74.5,70,85,SQL via score 70 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
+18,L0226,Isha Kapoor,Nova Mobility 85,isha.kapoor@nova-mobility-85.example.com,+17975551067,Opportunity,P1,73.7,86,90,"Opportunity P00094 in Negotiation ($30,000, company_size=3000); routed to Enterprise Sales.",[],v1.0,2026-11-16
+19,L0085,Emma Costa,Cedar Health 82,emma.costa@cedar-health-82.example.com,,SQL,P1,73.5,70,75,SQL via score 70 >= 60 (company_size=1200); routed to Enterprise Sales.,[],v1.0,2026-11-16
+20,L0083,Sofia Roy,Cedar Finance 55,sofia.roy@cedar-finance-55.example.com,+919828767690,Opportunity,P1,72.75,100,90,"Opportunity P00036 in Qualification ($15,000, company_size=250); routed to Enterprise Sales.",[],v1.0,2026-11-16
+21,L0186,Omar Lee,Zen Logistics 66,omar.lee@zen-logistics-66.example.com,+919874174787,SQL,P1,72.0,80,95,SQL via score 80 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+22,L9009,Dev Roy,Nova Foods 46,dev.roy@nova-foods-46.example.com,,SQL,P1,71.8,84,85,SQL via score 84 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+23,L0185,Liam Rossi,Blue Foods 50,liam.rossi@blue-foods-50.example.com,+14645555336,SQL,P1,71.5,100,90,SQL via score 100 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+24,L0147,Sofia Rossi,Orbit Systems 26,sofia.rossi@orbit-systems-26.example.com,+919816991067,Opportunity,P1,71.5,100,95,"Opportunity P00065 in Proposal ($8,000, company_size=250); routed to Enterprise Sales.",[],v1.0,2026-11-16
+25,L0195,Liam Sharma,Orbit Systems 21,liam.sharma@orbit-systems-21.example.com,,SQL,P1,71.3,84,80,SQL via score 84 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+26,L0048,Zara Garcia,Summit Labs 31,zara.garcia@summit-labs-31.example.com,,SQL,P1,71.0,85,75,SQL via score 85 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+27,L0131,Emma Khan,Zen Health 23,emma.khan@zen-health-23.example.com,+919892510102,SQL,P1,69.0,70,85,SQL via score 70 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+28,L0053,Arjun Silva,Orbit Mobility 39,arjun.silva@orbit-mobility-39.example.com,+919812232974,SQL,P1,68.9,62,100,SQL via score 62 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+29,L0150,Sofia Patel,Zen Foods 85,sofia.patel@zen-foods-85.example.com,+919880574548,SQL,P1,67.7,71,70,SQL via score 71 >= 60 (company_size=650); routed to Enterprise Sales.,[],v1.0,2026-11-16
+30,L9008,Ethan Müller,Zen Labs 41,ethan.muller@zen-labs-41.example.com,,SQL,P1,67.6,83,85,SQL via score 83 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+31,L0035,Liam Müller,Zen Foods 74,liam.muller@zen-foods-74.example.com,+919895918360,SQL,P1,67.5,70,95,SQL via score 70 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
+32,L0096,Rohan Roy,North Finance 39,rohan.roy@north-finance-39.example.com,,SQL,P1,66.1,73,90,SQL via score 73 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+33,L0044,Maya Müller,Nova Health 48,maya.muller@nova-health-48.example.com,,SQL,P1,65.8,64,90,SQL via score 64 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
+34,L0026,Dev Iyer,Nova Logistics 85,dev.iyer@nova-logistics-85.example.com,,SQL,P1,65.7,66,85,SQL via score 66 >= 60 (company_size=400); routed to Enterprise Sales.,[],v1.0,2026-11-16
+35,L0082,Zara Kapoor,Orbit Logistics 2,zara.kapoor@orbit-logistics-2.example.com,,SQL,P1,65.2,76,75,SQL via score 76 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+36,L0076,Rohan Fox,Cedar Mobility 15,rohan.fox@cedar-mobility-15.example.com,,SQL,P1,63.4,62,85,SQL via score 62 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
+37,L0074,Hana Smith,North Retail 85,hana.smith@north-retail-85.example.com,,SQL,P1,62.6,63,75,SQL via score 63 >= 60 (company_size=250); routed to Enterprise Sales.,[],v1.0,2026-11-16
