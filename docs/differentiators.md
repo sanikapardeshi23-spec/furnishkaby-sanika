@@ -15,7 +15,10 @@ All identifiers, tables, and thresholds match [config/rules.yaml](../config/rule
 | d) Queue ranking within each team (`priority_score`) | **SHOULD** | ~0.4h | Yes (~4.3h cumulative) | Cut to tier+ID sort if behind |
 | e) Offline Control Room HTML (`output/control_room.html`) | **SHOULD** | ~0.6h | Yes (~4.9h cumulative) | Cut charts/extra tabs; keep tables |
 | f) Run health drift check (`run_health`) | **SHOULD** | ~0.4h | Yes (~5.3h cumulative) | Keep basic reject-rate check only |
-| g) Stage movement snapshots (`lead_lifecycle_snapshot`) | **IF TIME** | ~0.5h | Optional (~5.8h) | Cut first if time exceeds 5.5h |
+| g) Stage movement snapshots (`lead_lifecycle_snapshot`) | **IF TIME** | ~0.5h | Optional (~5.8h) | Built (`stage_transitions` view + `2026-11-17` demo) |
+| h) Threshold sensitivity sweep (`src/sensitivity.py`) | **BEYOND BRIEF** | ~0.3h | Yes | Config-driven sweep without DB mutation |
+| i) Trace-derived `next_step` column (`src/next_step.py`) | **BEYOND BRIEF** | ~0.3h | Yes | Actionable next milestone per lead |
+| j) Cost of dirty data (`src/dq_cost.py`, `dq_impact.csv`) | **BEYOND BRIEF** | ~0.2h | Yes | Quantifies `$18,000` orphan order risk & lost signals |
 
 **Confirmation:** Core + all three **MUST** features total ~3.9 hours, comfortably inside the 4–6 hour time box, leaving ~1.5–2 hours for the **SHOULD** features. If anything slips, cut **(g)** first, then simplify **(e)** to static summary tables, keeping **(a)–(c)** intact.
 

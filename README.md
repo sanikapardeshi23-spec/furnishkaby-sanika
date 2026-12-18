@@ -1,12 +1,10 @@
 # CRM Lifecycle ETL
 
-Reproducible, config-driven ETL pipeline that cleans raw CRM extracts, deduplicates leads, re-points child records, scores engagement, routes every lead to one lifecycle stage and owning team with full decision traces, loads a DuckDB warehouse idempotently, and generates team work queues plus an offline Control Room dashboard.
+Reproducible, config-driven ETL pipeline that cleans raw CRM extracts, deduplicates leads, re-points child records, scores engagement, routes each clean lead to one lifecycle stage and owning team, loads a DuckDB warehouse idempotently, and produces per-team work queues plus Part C analytics.
 
-## Prerequisites
-- Python **3.9+** (tested on Python 3.11.5)
-- `git` (optional, for clean checkout)
+> **Data is synthetic; this repository is private and shared only with the reviewer.**
 
-## Quick Start (5 Commands)
+## Setup & Run (5 Commands)
 
 ```bash
 # 1. Create and activate virtual environment, then install dependencies
@@ -14,56 +12,44 @@ python -m venv venv
 # Windows PowerShell: .\venv\Scripts\Activate.ps1   (macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
 
-# 2. Run automated tests
+# 2. Run all automated tests
 pytest -q
 
-# 3. Run the ETL pipeline for the reference date (never reads system clock)
+# 3. Run the core ETL pipeline for --as-of 2026-11-16 (never reads system clock)
 python -m src.pipeline --as-of 2026-11-16
 
-# 4. Run Part C analytics SQL & rule-change impact simulator (v1.0 -> v1.1)
+# 4. Run Part C analytics SQL and write sql/analytics_results.md
 python -m src.run_analytics
-python -m src.simulate --as-of 2026-11-16 --from-rules config/rules.yaml --to-rules config/rules_v1_1.yaml
 
-# 5. Generate the offline Control Room HTML dashboard (double-click to open)
+# 5. (Optional extras) Run rule-change simulator, sensitivity sweep, and offline Control Room
+python -m src.simulate --as-of 2026-11-16 --from-rules config/rules.yaml --to-rules config/rules_v1_1.yaml
+python -m src.sensitivity --as-of 2026-11-16
 python -m src.control_room --as-of 2026-11-16
 ```
 
-*(Note: Re-running `python -m src.pipeline --as-of 2026-11-16` is completely idempotent—warehouse table counts and output CSV SHA-256 checksums remain identical.)*
+*(Re-running `python -m src.pipeline --as-of 2026-11-16` is idempotent: warehouse row counts and output CSV SHA-256 checksums remain identical.)*
 
-## Outputs Produced
-| Output | Description |
-|---|---|
-| `output/crm.duckdb` | DuckDB warehouse (`stg_*`, `clean_*`, `lead_id_map`, `lead_score`, `lead_lifecycle`, `lead_decision_trace`, `lead_lifecycle_snapshot`, `rule_change_impact`, `rejects`, `run_log`, `run_health`) |
-| `output/queues/<team>.csv` | One ranked work-queue CSV per configured team (11 teams, including 0-lead teams with headers) |
-| `output/rejects.csv` | All 33 quarantined rows with `reason_code`, `reason_text`, and raw JSON |
-| `output/run_summary.md` | Stage counts, rejects breakdown, stage/team totals, duplicate merges, sample traces, and idempotency proof |
-| `sql/analytics_results.md` | Executed results for all 5 Part C analytics questions |
-| `output/rule_change_impact.csv` | Leads that move stage/team when `sql_threshold` shifts `60 -> 70` (`v1.0 -> v1.1`) |
-| `output/control_room.html` | Single self-contained offline dashboard (inline CSS/JS, light/dark themes, zero external calls) |
-| `output/demo/run_health_demo.csv` | Isolated `--as-of 2026-11-17` run-health drift demo vs `2026-11-16` (generated from `output/demo/demo.duckdb`, leaving `output/crm.duckdb` untouched) |
-| `output/demo/stage_transitions_demo.csv` | Isolated `2026-11-16 -> 2026-11-17` stage-movement transition counts from `stage_transitions` view |
+## Where Parts A, B, C, and D Live
 
-### Isolated Run-Health & Stage-Movement Demo (`2026-11-17`)
-To preview run-health drift and daily stage transitions without touching the official `2026-11-16` warehouse or queues, run `src.pipeline` with `--as-of 2026-11-17` against a separate DuckDB copy (`output/demo/demo.duckdb`, gitignored):
-```bash
-cp output/crm.duckdb output/demo/demo.duckdb
-python -m src.pipeline --as-of 2026-11-17 --db output/demo/demo.duckdb --out output/demo/tmp_out
-```
-The exported demo results live in [output/demo/run_health_demo.csv](output/demo/run_health_demo.csv) and [output/demo/stage_transitions_demo.csv](output/demo/stage_transitions_demo.csv).
+| Assignment Part | Location | Description |
+|---|---|---|
+| **Part A (Lifecycle Design)** | [docs/lifecycle_design.md](docs/lifecycle_design.md), [config/rules.yaml](config/rules.yaml) | Stages, entry conditions, team ownership, precedence rules, and business assumptions |
+| **Part B (ETL Pipeline)** | [src/extract.py](src/extract.py), [src/clean.py](src/clean.py), [src/dedupe.py](src/dedupe.py), [src/score.py](src/score.py), [src/rules.py](src/rules.py), [src/load.py](src/load.py), [src/pipeline.py](src/pipeline.py) | Extract, validate/clean, dedupe/re-point, score, route, idempotent DuckDB load (`sql/schema.sql`), team queues (`output/queues/*.csv`), and quarantine (`output/rejects.csv`) |
+| **Part C (Analytics SQL)** | [sql/analytics.sql](sql/analytics.sql), [sql/analytics_plan.md](sql/analytics_plan.md), [sql/analytics_results.md](sql/analytics_results.md), [src/run_analytics.py](src/run_analytics.py) | All 5 business SQL questions + verified results |
+| **Part D (Tests & Operations)** | `tests/test_*.py`, [docs/decisions.md](docs/decisions.md), [docs/data_quality_rules.md](docs/data_quality_rules.md), [docs/test_plan.md](docs/test_plan.md) | `46` pytest cases, nightly ops, bad-run detection, and non-destructive rule versioning |
+| **Traceability & Overview** | [docs/assignment_traceability.md](docs/assignment_traceability.md), [docs/solution_overview.md](docs/solution_overview.md), [docs/ai_usage.md](docs/ai_usage.md), [docs/solution_document.pdf](docs/solution_document.pdf) | Requirement traceability, executive overview, AI verification note, and combined PDF |
 
-## Key Documentation
-- [docs/lifecycle_design.md](docs/lifecycle_design.md) — Part A lifecycle stages, entry conditions, team ownership, precedence, and business assumptions
-- [docs/data_quality_rules.md](docs/data_quality_rules.md) — Field-level DQ rules, quarantine policy, and deterministic deduplication policy
-- [config/rules.yaml](config/rules.yaml) — All thresholds, activity weights, decay buckets, precedence rules, canonical maps, and trust/ranking weights
-- [sql/schema.sql](sql/schema.sql) — DuckDB DDL and idempotency strategy
-- [sql/analytics.sql](sql/analytics.sql) & [sql/analytics_plan.md](sql/analytics_plan.md) — Part C SQL definitions and queries
-- [docs/decisions.md](docs/decisions.md) — Assumptions, trade-offs, and Part D production operations playbook
-- [docs/test_plan.md](docs/test_plan.md) & [docs/differentiators.md](docs/differentiators.md) — Test matrix and differentiator specifications
+## Core Deliverables & Sample Outputs
+- `output/crm.duckdb` — Local DuckDB warehouse (gitignored; generated by `src.pipeline`)
+- `output/queues/<team>.csv` — One work-queue CSV per configured team (`11` teams, including `0`-lead `revops_manual_review.csv`)
+- [output/rejects.csv](output/rejects.csv) — Every quarantined record (`33` rows) with `reason_code`, `reason_text`, and raw JSON
+- [output/run_summary.md](output/run_summary.md) — Stage row counts, rejects, stage/team totals, duplicate merges, sample decision traces, and idempotency proof
 
-## What Makes This Solution Different
-- **Full Decision Trace (`lead_decision_trace`):** Every clean lead is evaluated against all 14 ordered rules with exact facts stored as JSON plus a `"why not"` explanation for the closest missed higher-precedence rule.
-- **Non-Destructive Rule-Change Simulator (`src.simulate`):** Previews how config changes (`sql_threshold: 60 -> 70`) move leads across stages and teams (`rule_change_impact`) without overwriting historical `v1.0` results.
-- **Data Trust Score (`0–100`):** Quantifies record reliability per lead from cleaning fixes, missing fields, duplicate conflicts, ambiguous dates, and rejected/backdated children (`trust_breakdown`).
-- **Deterministic Ranked Team Queues:** Ranks leads within each team via a configurable composite `priority_score` (urgency, value, engagement score, trust) with deterministic tie-breaks (`lead_id ASC`).
-- **Offline Control Room (`output/control_room.html`):** Self-contained, double-click HTML dashboard with stage funnel, workload matrix, rejects summary, run-health flags, rule impact, and searchable lead trace inspector.
-- **Run Health & Stage Snapshots:** Detects row-count, reject-rate, and stage-mix drift across runs (`run_health`) and tracks daily stage movements (`lead_lifecycle_snapshot` / `stage_transitions`).
+## Additional Features (Beyond the Brief)
+- **Full Decision Trace (`lead_decision_trace`) + `why_not` + `next_step`:** Evaluates all `14` rules per clean lead with `facts_json`, closest missed rule ([src/ranking.py](src/ranking.py)), and trace-derived next milestone ([src/next_step.py](src/next_step.py)).
+- **Rule-Change Impact Simulator ([src/simulate.py](src/simulate.py)):** Previews `v1.0 -> v1.1` (`sql_threshold: 60 -> 70`) transitions in [output/rule_change_impact.csv](output/rule_change_impact.csv) (`9` `SQL -> MQL`) without overwriting `v1.0` history.
+- **Threshold Sensitivity Sweep ([src/sensitivity.py](src/sensitivity.py)):** Sweeps configured `sql_threshold` and `mql_threshold` values into [output/sensitivity.csv](output/sensitivity.csv) with fragility metrics without touching DB state.
+- **Data Trust Score (`0–100`, [src/trust.py](src/trust.py)) & Ranked Queues ([src/ranking.py](src/ranking.py)):** Scores record reliability (`trust_breakdown`) and sorts each team queue deterministically via composite `priority_score`.
+- **Cost of Dirty Data ([src/dq_cost.py](src/dq_cost.py)):** Quantifies business impact per reject reason in [output/dq_impact.csv](output/dq_impact.csv) (`$18,000 USD` across `2` orphan orders, `1` unrouted High-severity open ticket `T00082`, `9` unusable leads, `15` lost activities).
+- **Offline Control Room ([src/control_room.py](src/control_room.py)):** Single self-contained HTML dashboard ([output/control_room.html](output/control_room.html)) with inline CSS/JS, light/dark themes, zero external network calls, and searchable lead traces.
+- **Run Health Drift Check ([src/health.py](src/health.py)) & Isolated `2026-11-17` DEMO:** Compares consecutive runs against `config/rules.yaml` drift thresholds (`run_health`) and tracks daily stage snapshots (`lead_lifecycle_snapshot` / `stage_transitions`). An isolated `2026-11-17` **DEMO** run against `output/demo/demo.duckdb` (leaving `2026-11-16` untouched) produced [output/demo/run_health_demo.csv](output/demo/run_health_demo.csv) and [output/demo/stage_transitions_demo.csv](output/demo/stage_transitions_demo.csv).
