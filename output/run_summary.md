@@ -36,6 +36,18 @@
 | `ORPHAN_TICKET` | 1 |
 | **Total** | **33** |
 
+### Cost of Dirty Data (`dq_impact.csv`)
+
+| Reason Code | Source File | Rejects | Leads Affected | Activities Lost | Orders Affected | Order USD | High-Sev Open Tickets | Impact Summary |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `ORPHAN_ORDER` | `orders.csv` | 2 | 0 | 0 | 2 | $18,000 | 0 | $18,000 USD across 2 unlinked orders (O00067, O00068) |
+| `ORPHAN_TICKET` | `tickets.csv` | 1 | 0 | 0 | 0 | $0 | 1 | 1 High-severity open ticket unrouted (T00082) |
+| `ORPHAN_ACTIVITY` | `activities.csv` | 11 | 0 | 11 | 0 | $0 | 0 | 11 activity touchpoints excluded from scoring |
+| `DUPLICATE_ACTIVITY` | `activities.csv` | 6 | 0 | 0 | 0 | $0 | 0 | 6 duplicate activity copies removed (0 unique signals lost) |
+| `MISSING_EMAIL_ANON` | `leads.csv` | 5 | 5 | 0 | 0 | $0 | 0 | 5 unusable lead records quarantined (L8000, L8001, L8002, L8003) |
+| `FUTURE_ACTIVITY_DATE` | `activities.csv` | 4 | 0 | 4 | 0 | $0 | 0 | 4 activity touchpoints excluded from scoring |
+| `INVALID_EMAIL` | `leads.csv` | 4 | 4 | 0 | 0 | $0 | 0 | 4 unusable lead records quarantined (L8500, L8501, L8502, L8503) |
+
 ## 3. Leads per Lifecycle Stage
 
 | Stage | Lead Count |

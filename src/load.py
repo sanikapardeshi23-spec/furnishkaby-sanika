@@ -10,6 +10,7 @@ from typing import Any
 import duckdb
 import pandas as pd
 
+from src.dq_cost import write_dq_impact
 from src.logging_utils import RunTracker
 
 PRIORITY_RANK = {"P1": 1, "P2": 2, "P3": 3, "P4": 4}
@@ -190,5 +191,8 @@ def write_queues_and_rejects(
         rej_out = rej_out[REJECT_TABLE_COLUMNS]
     rej_out.to_csv(rejects_path, index=False, lineterminator="\n", encoding="utf-8")
     written["_rejects"] = rejects_path
+    dq_impact_path = out_dir / "dq_impact.csv"
+    write_dq_impact(rej_out, dq_impact_path)
+    written["_dq_impact"] = dq_impact_path
     return written
 
