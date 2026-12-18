@@ -28,7 +28,7 @@
 | `DQ_12` | `activities.activity_date` | Activity date after `--as-of` (`> 2026-11-16`, e.g., `A00954`) | `QUARANTINE` | `FUTURE_ACTIVITY_DATE` | `"2026-12-23"` → `rejects` (excluded from scoring) |
 | `DQ_13` | `leads.created_date`, `orders.order_date`, `tickets.opened_date` | Event/creation date after `--as-of` (`> 2026-11-16`; note open opp `close_date` and `contract_end_date` are legitimately future) | `QUARANTINE` | `FUTURE_EVENT_DATE` | `"2026-12-01"` → `rejects` |
 | `DQ_14` | `opportunities.close_date` | Closed opp (`Closed Won`/`Closed Lost`) with `close_date > as_of_date` | `FLAG` | `CLOSED_OPP_FUTURE_DATE` | `"2027-01-10"` → flagged for review |
-| `DQ_15` | `activities`, `opps`, `orders`, `tickets` | Child event/order date earlier than `leads.created_date` (52.94% of orders) | `FLAG` | `EVENT_BEFORE_LEAD_CREATED` | `O00003 (2026-04-05) < L0006 (2026-06-02)` → kept + flagged |
+| `DQ_15` | `activities`, `opps`, `orders`, `tickets` | Child event/order date earlier than merged cluster's earliest `first_seen_date` (`MIN(created_date)`) | `FLAG` | `EVENT_BEFORE_LEAD_CREATED` | `O00003 (2026-04-05) < L0006 (2026-06-02)` → kept + flagged |
 | `DQ_16` | `opps.amount`, `orders.amount` | Currency symbols (`$`) and thousands commas | `NORMALISE` | `FORMATTED_AMOUNT` | `"$60,000"` → `60000.00` (USD) |
 | `DQ_17` | `opps.amount`, `orders.amount` | Non-numeric, negative, or `Closed Won` / `order` with `<= 0` or missing amount | `QUARANTINE` | `INVALID_AMOUNT` | `"-500"` or `"abc"` → `rejects` |
 | `DQ_18` | `leads.country` | Mixed casing/codes (`IN`, `india`, `US`, `United States`, `United Kingdom`) | `NORMALISE` | `UNNORMALISED_COUNTRY` | `"india"` → `"India"`, `"US"` → `"USA"`, `"United Kingdom"` → `"UK"` |
@@ -66,5 +66,18 @@
    - Keep `MIN(created_date)` across the cluster as `first_seen_date` alongside survivor's `created_date`.
 
 4. **`lead_id_map` & Child Re-Pointing:**
-   - Every valid raw `lead_id` is recorded in `lead_id_map (raw_lead_id, survivor_lead_id, match_key, is_survivor, merged_at_as_of)`.
+   - Every valid raw `lead_id` is recorded in `lead_id_map (raw_lead_id, survivor_lead_id, match_key, is_survivor, has_conflict, as_of_date)`.
    - All clean `activities`, `opportunities`, `orders`, and `tickets` join `lead_id_map` on `raw_lead_id = lead_id` to replace `lead_id` with `survivor_lead_id` (preserving `raw_lead_id` for auditability). In the raw dataset, this re-points **20 activities** from `L9000`–`L9009` to their `L0xxx` survivors so zero engagement history is lost.
+
+---
+
+## 3. `UNNORMALISED_*` Flag Semantics & Trust Penalty Rationale
+
+- **What `UNNORMALISED_*` means:** Flags such as `UNNORMALISED_EMAIL`, `UNNORMALISED_PHONE`, `UNNORMALISED_COUNTRY`, `UNNORMALISED_STATUS`, and `UNNORMALISED_CATEGORY` mean **"the raw input value was non-canonical and was automatically normalised during cleaning"** (e.g., `"india"` → `"India"`, `"  HANA.PATEL@... "` → `"hana.patel@..."`). They are audit breadcrumbs, not leftover dirty values.
+- **Why automated fixes still subtract from `trust_score`:** Even when a field is repaired, upstream formatting drift indicates lower source reliability or introduces residual ambiguity:
+  - `unnormalised_email_or_case (-5)`: signals manual/unvalidated CRM entry (minor penalty).
+  - `missing_owner (-5)` & `missing_country_or_industry (-5)`: missing routing/segmentation metadata.
+  - `missing_phone (-10)` & `missing_company_size (-10)`: removes a secondary dedupe/reachability key or forces deal-size fallback for Enterprise vs Inside routing.
+  - `ambiguous_slash_date (-10)`: `NN/NN/YYYY` with both parts `<= 12` was parsed as `DD/MM/YYYY` by convention and could be off if the source rep entered `MM/DD/YYYY`.
+  - `event_before_lead_created (-10)`: child event predating `first_seen_date` signals CRM backfill/import mismatch.
+  - `duplicate_merged_conflict (-15)`: highest penalty because merged duplicates disagreed on status, owner, or phone.

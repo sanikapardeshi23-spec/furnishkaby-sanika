@@ -60,6 +60,9 @@ Every stage below uses **only** columns present in the five extracts (`leads.csv
 
 Evaluation runs strictly top-to-bottom (`RULE_01` → `RULE_14`). **First match wins** so every clean lead receives exactly one `stage` and one `team`. All other conditions the lead also satisfies are recorded in `secondary_flags` (e.g., `["RENEWAL_WINDOW_30D", "LAPSED_PRIOR_ORDER"]`), giving downstream teams full context without double-queuing.
 
+### Customer-With-Open-Opportunity Routing Choice (`Account Management` / `Onboarding` over `Sales`)
+When an active paying customer (`order_count >= 1`, `latest_contract_end_date > as_of + 90 days`) also has an open expansion/upsell opportunity (`stage IN ('Qualification','Proposal','Negotiation')`), `RULE_03_ONBOARDING` and `RULE_04_ACTIVE_CUSTOMER` take precedence over `RULE_06`/`RULE_07` (`Opportunity`). **Why:** existing customers already have an assigned post-sale relationship owner (`Customer Success (Onboarding)` during the first 30 days or `Account Management` thereafter). Routing them into new-business `Inside Sales` or `Enterprise Sales` queues creates uncoordinated outreach during onboarding or steady-state stewardship. Instead, the account stays with `Account Management` (or `Onboarding`) and carries `OPEN_OPPORTUNITY` in `secondary_flags` so the Account Manager coordinates the expansion internally.
+
 ### Justification for Every Adjacent Pair
 1. **`RULE_01_SERVICE_ESCALATION` > `RULE_02_RENEWAL_WINDOW`:** Sending a renewal quote while a `High`-severity ticket is `Open`/`Escalated` (observed on `L0123`, `L0139`, `L0175`) causes churn; Service resolves the blocker first, while `RENEWAL_DUE_90D` is attached in `secondary_flags`.
 2. **`RULE_02_RENEWAL_WINDOW` > `RULE_03_ONBOARDING`:** If a short-term contract were bought within 30 days and already expires within 90 days, preventing imminent lapse outweighs onboarding check-ins.
