@@ -330,6 +330,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 <th class="num">Score</th>
                 <th class="num">Trust</th>
                 <th>Reason &amp; Why-Not</th>
+                <th>Next Step</th>
                 <th>Trace</th>
               </tr>
             </thead>
@@ -532,6 +533,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           lead.lead_id + " - " + lead.name + " (" + lead.stage + " -> " + lead.team + ")";
         traceMeta.textContent =
           "Reason: " + lead.reason +
+          " | Next step: " + (lead.next_step || "N/A") +
           " | Closest missed rule: " + (lead.why_not || "N/A") +
           " | Trust: " + lead.trust_score + "/100 (" + lead.trust_breakdown + ")";
         clear(traceBody);
@@ -581,6 +583,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           tdReason.appendChild(el("div", l.reason));
           if (l.why_not) tdReason.appendChild(el("div", "Why not: " + l.why_not, "muted"));
           tr.appendChild(tdReason);
+          tr.appendChild(el("td", l.next_step || ""));
           const tdBtn = el("td");
           const btn = el("button", "Inspect", "inspect-btn");
           btn.type = "button";
@@ -734,7 +737,8 @@ def build_control_room_payload(
             ll.trust_score,
             cl.trust_breakdown,
             ll.reason,
-            COALESCE(ll.why_not, '') AS why_not
+            COALESCE(ll.why_not, '') AS why_not,
+            COALESCE(ll.next_step, '') AS next_step
         FROM lead_lifecycle ll
         INNER JOIN clean_leads cl
           ON ll.lead_id = cl.lead_id AND ll.as_of_date = cl.as_of_date
@@ -758,6 +762,7 @@ def build_control_room_payload(
             "trust_breakdown": r[10],
             "reason": r[11],
             "why_not": r[12],
+            "next_step": r[13],
         }
         for r in lead_rows
     ]

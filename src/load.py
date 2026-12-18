@@ -27,6 +27,7 @@ QUEUE_COLUMNS = [
     "score",
     "trust_score",
     "reason",
+    "next_step",
     "secondary_flags",
     "rules_version",
     "as_of_date",
@@ -48,11 +49,12 @@ def slugify_team_name(team: str) -> str:
 
 
 def _insert_df(con: duckdb.DuckDBPyConnection, table: str, df: pd.DataFrame) -> None:
-    """Insert a DataFrame into a DuckDB table if non-empty."""
+    """Insert a DataFrame into a DuckDB table using explicit column names."""
     if df.empty:
         return
+    cols_sql = ", ".join(f'"{c}"' for c in df.columns)
     con.register("_tmp_load", df)
-    con.execute(f"INSERT INTO {table} SELECT * FROM _tmp_load")
+    con.execute(f"INSERT INTO {table} ({cols_sql}) SELECT {cols_sql} FROM _tmp_load")
     con.unregister("_tmp_load")
 
 

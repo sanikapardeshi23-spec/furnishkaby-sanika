@@ -15,6 +15,8 @@ from typing import Any
 
 import pandas as pd
 
+from src.next_step import build_next_step
+
 PRIORITY_TIER_ORDER = {"P1": 1, "P2": 2, "P3": 3, "P4": 4}
 
 
@@ -153,6 +155,7 @@ def rank_queues(
     priority_scores: list[float] = []
     values_usd: list[float] = []
     why_nots: list[str] = []
+    next_steps: list[str] = []
 
     for rec in df.to_dict(orient="records"):
         lid = rec["lead_id"]
@@ -174,13 +177,16 @@ def rank_queues(
             has_escalated_ticket=(lid in escalated_leads),
             rules=rules,
         )
+        lead_trace = traces_by_lead.get(lid, [])
         priority_scores.append(ps)
         values_usd.append(val_usd)
-        why_nots.append(build_why_not(rec["rule_id"], traces_by_lead.get(lid, []), rules))
+        why_nots.append(build_why_not(rec["rule_id"], lead_trace, rules))
+        next_steps.append(build_next_step(rec["rule_id"], lead_trace, rules))
 
     df["priority_score"] = priority_scores
     df["_value_usd"] = values_usd
     df["why_not"] = why_nots
+    df["next_step"] = next_steps
     df["_tier_rank"] = df["priority"].map(PRIORITY_TIER_ORDER)
 
     df = df.sort_values(

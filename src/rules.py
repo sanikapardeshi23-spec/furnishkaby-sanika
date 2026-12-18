@@ -579,6 +579,7 @@ def classify_lead(
         "rule_id": win_id,
         "reason": reason,
         "why_not": None,        # Phase 4 differentiator hook
+        "next_step": "",        # Derived from decision trace in ranking/next_step
         "secondary_flags": json.dumps(secondary),
         "rules_version": bundle.rules["rules_version"],
         "as_of_date": bundle.as_of,
@@ -597,7 +598,7 @@ def classify_all(
     lc_cols = [
         "lead_id", "stage", "team", "priority", "score", "priority_score",
         "queue_rank", "trust_score", "rule_id", "reason", "why_not",
-        "secondary_flags", "rules_version", "as_of_date",
+        "next_step", "secondary_flags", "rules_version", "as_of_date",
     ]
     tr_cols = [
         "lead_id", "as_of_date", "rules_version", "rule_id",

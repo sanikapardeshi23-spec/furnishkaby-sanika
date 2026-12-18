@@ -180,11 +180,14 @@ CREATE TABLE IF NOT EXISTS lead_lifecycle (
     rule_id          VARCHAR NOT NULL,      -- winning rule_id
     reason           VARCHAR NOT NULL,
     why_not          VARCHAR,               -- closest higher-precedence rule missed
+    next_step        VARCHAR,               -- derived strictly from decision trace facts
     secondary_flags  VARCHAR NOT NULL,      -- JSON array of other matched stage flags
     rules_version    VARCHAR NOT NULL,
     as_of_date       DATE NOT NULL,
     PRIMARY KEY (as_of_date, rules_version, lead_id)
 );
+
+ALTER TABLE lead_lifecycle ADD COLUMN IF NOT EXISTS next_step VARCHAR;
 
 CREATE TABLE IF NOT EXISTS lead_decision_trace (
     lead_id        VARCHAR NOT NULL,
